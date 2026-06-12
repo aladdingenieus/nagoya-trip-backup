@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#5b7fa8">
+<title>2026 名古屋慶生慢旅</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --gold:#C9983C;--gold-light:#E8B84B;--gold-pale:#FBF3E0;
+  --castle:#2A2660;--castle-mid:#3A3678;
+  --ajisai-deep:#5B7FA8;--ajisai-mid:#8B7EC0;--ajisai-light:#B8AADC;--ajisai-pale:#EDE8F8;
+  --sky:#5BA4CF;--sky-light:#A8C8E8;--sky-pale:#EBF4FB;
+  --coral:#E8765A;
+  --bg:#F8F7FF;--bg-card:#fff;
+  --text-main:#1E1B2E;--text-sub:#5A5870;--text-light:#8B89A0;
+  --border:#E0DCF0;--radius:16px;
+  --shadow:0 2px 12px rgba(107,95,160,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text-main);min-height:100vh;padding-bottom:80px;line-height:1.7;font-size:18px}
+[data-lucide]{display:inline-block;vertical-align:middle;flex-shrink:0}
+.top-nav{position:sticky;top:0;z-index:1000;background:linear-gradient(135deg,#2A2660 0%,#3A3678 100%);color:#fff;display:flex;align-items:center;padding:0 16px;height:54px;gap:12px;border-bottom:2.5px solid var(--gold)}
+.nav-title{font-size:.98rem;font-weight:900;flex:1;text-align:center;color:#fff;letter-spacing:.02em}
+.nav-edit-actions{position:absolute;right:16px;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.nav-edit-actions[hidden]{display:none}
+.nav-edit-actions .packing-btn{padding:5px 8px;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font-size:.68rem;white-space:nowrap}
+.nav-edit-actions .packing-btn.primary{background:#fff;border-color:#fff;color:var(--castle)}
+.bottom-tabs{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid var(--border);display:flex;height:64px;box-shadow:0 -4px 16px rgba(107,95,160,.1)}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;cursor:pointer;font-size:.63rem;color:var(--text-light);font-weight:700;padding:4px;transition:.2s;letter-spacing:.04em}
+.tab-btn.active{color:var(--gold)}
+.tab-btn [data-lucide]{width:22px;height:22px;stroke-width:1.8}
+.tab-btn.active [data-lucide]{stroke-width:2.5}
+.page{display:none;animation:fadeIn .2s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(150deg,var(--castle) 0%,var(--castle-mid) 45%,var(--ajisai-deep) 100%);color:#fff;padding:40px 20px 52px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:rgba(201,152,60,.07);pointer-events:none}
+.hero::after{content:"";position:absolute;bottom:-60px;left:-30px;width:240px;height:240px;border-radius:50%;background:rgba(139,126,192,.1);pointer-events:none}
+.hero-kana{font-size:.75rem;letter-spacing:.25em;color:rgba(232,184,75,.7);display:block;margin-bottom:6px;position:relative;z-index:1;font-weight:500}
+.hero h1{font-size:clamp(1.55rem,6vw,2.3rem);font-weight:900;line-height:1.25;position:relative;z-index:1}
+.hero h1 span{color:var(--gold-light)}
+.hero-sub{margin-top:10px;font-size:.88rem;opacity:.72;position:relative;z-index:1;letter-spacing:.04em}
+.hero-divider{width:36px;height:2px;background:var(--gold);margin:16px auto;position:relative;z-index:1;border-radius:1px}
+.hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px;position:relative;z-index:1}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:5px 13px;font-size:.76rem;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.pill [data-lucide]{width:13px;height:13px;opacity:.8}
+.alert{display:flex;align-items:flex-start;gap:12px;padding:13px 18px;font-size:.83rem;font-weight:600;line-height:1.65}
+.alert-warn{background:#FBF3E0;color:#7A4500;border-left:4px solid var(--coral);border-bottom:1px solid #F3D89A}
+.alert-rain{background:var(--sky-pale);color:#1e3a6e;border-left:4px solid var(--sky);border-bottom:1px solid var(--sky-light)}
+.alert [data-lucide]{width:17px;height:17px;flex-shrink:0;margin-top:2px}
+.alert-warn [data-lucide]{color:var(--coral)}
+.alert-rain [data-lucide]{color:var(--sky)}
+.sec-title{font-size:.7rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--ajisai-deep);padding:22px 20px 10px;display:flex;align-items:center;gap:10px}
+.sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ajisai-light),transparent)}
+.section-anchor{scroll-margin-top:70px}
+.quick-jump{position:sticky;top:54px;z-index:90;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:rgba(248,247,255,.96);border-bottom:1px solid var(--border);box-shadow:0 4px 14px rgba(107,95,160,.08);scrollbar-width:none;backdrop-filter:blur(10px)}
+.quick-jump::-webkit-scrollbar{display:none}
+.quick-jump a{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:var(--bg-card);border:1px solid var(--border);border-radius:999px;padding:8px 12px;color:var(--castle);font-size:.72rem;font-weight:800;text-decoration:none;box-shadow:var(--shadow);white-space:nowrap}
+.quick-jump a:active{transform:scale(.97)}
+.quick-jump [data-lucide]{width:14px;height:14px;color:var(--ajisai-deep)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.stat{background:var(--bg-card);border-radius:14px;padding:16px 8px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border)}
+.stat .si{display:flex;justify-content:center;color:var(--ajisai-mid);margin-bottom:5px}
+.stat .si [data-lucide]{width:26px;height:26px;stroke-width:1.8}
+.stat .sv{font-size:1.08rem;font-weight:900;color:var(--castle)}
+.stat .sl{font-size:.63rem;color:var(--text-light);font-weight:700;letter-spacing:.05em;margin-top:2px}
+.day-list{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.day-card{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.day-card:active{transform:scale(.98)}
+.day-card-inner{display:flex;align-items:center;gap:14px;padding:15px 16px;border-left:4px solid var(--ajisai-light)}
+.day-num-badge{width:46px;height:46px;border-radius:12px;background:var(--castle-mid);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;flex-shrink:0}
+.day-card-info{flex:1;min-width:0}
+.day-card-title{font-weight:800;font-size:.93rem;line-height:1.35;display:flex;align-items:center;gap:7px}
+.day-card-title [data-lucide]{width:15px;height:15px;color:var(--ajisai-mid);flex-shrink:0}
+.day-card-date{font-size:.7rem;color:var(--text-light);margin-top:3px;font-weight:600;letter-spacing:.03em}
+.day-card-sub{font-size:.76rem;color:var(--ajisai-deep);margin-top:4px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-card-arrow{color:var(--ajisai-light);display:flex;flex-shrink:0}
+.day-card-arrow [data-lucide]{width:18px;height:18px}
+.day-card.special .day-num-badge{background:linear-gradient(135deg,var(--ajisai-deep),var(--ajisai-mid))}
+.day-card.special .day-card-inner{border-left-color:var(--ajisai-deep)}
+.day-card.birthday .day-num-badge{background:linear-gradient(135deg,#7A4500,var(--gold))}
+.day-card.birthday .day-card-inner{border-left-color:var(--gold)}
+.day-card.hero-d .day-num-badge{background:linear-gradient(135deg,#1a3a5f,var(--sky))}
+.day-card.hero-d .day-card-inner{border-left-color:var(--sky)}
+.day-hero{color:#fff;padding:28px 20px 36px;position:relative;overflow:hidden}
+.day-hero.default-theme{background:linear-gradient(135deg,var(--castle) 0%,var(--castle-mid) 55%,var(--ajisai-deep) 100%)}
+.day-hero.pink{background:linear-gradient(135deg,var(--castle) 0%,#4A2070 55%,var(--ajisai-deep) 100%)}
+.day-hero.gold{background:linear-gradient(135deg,#1A0E00 0%,#6B3A00 50%,#C9983C 100%)}
+.day-hero.purple{background:linear-gradient(135deg,var(--castle) 0%,var(--ajisai-deep) 55%,#A090D0 100%)}
+.day-hero.green{background:linear-gradient(135deg,#0A2E1A 0%,#145A2E 50%,#2A8B50 100%)}
+.day-hero::after{content:"";position:absolute;bottom:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.day-hero .dh-label{font-size:.68rem;font-weight:700;letter-spacing:.16em;opacity:.65;text-transform:uppercase;border:1px solid rgba(255,255,255,.28);display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.day-hero .dh-label [data-lucide]{width:11px;height:11px}
+.day-hero .dh-title{font-size:1.4rem;font-weight:900;line-height:1.3;letter-spacing:.01em}
+.day-hero .dh-date{font-size:.78rem;opacity:.7;margin-top:8px;font-weight:500;letter-spacing:.04em}
+.day-hero .dh-gold{width:30px;height:3px;background:var(--gold-light);margin-top:14px;border-radius:2px;opacity:.75}
+.card-list{padding:0 16px 8px;display:flex;flex-direction:column;gap:14px}
+.spot-card,.rest-card,.shop-card-acc{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
+.spot-card{border-left:3px solid var(--ajisai-mid)}
+.rest-card{border-left:3px solid var(--gold)}
+.shop-card-acc{border-left:3px solid var(--sky)}
+.card-head{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;background:#FAFAFA;transition:background .15s}
+.spot-card .card-head:hover,.spot-card .card-head:active{background:var(--ajisai-pale)}
+.rest-card .card-head:hover,.rest-card .card-head:active{background:var(--gold-pale)}
+.card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-spot{background:var(--ajisai-pale);color:var(--ajisai-deep)}
+.ci-rest{background:var(--gold-pale);color:var(--gold)}
+.ci-shop{background:var(--sky-pale);color:var(--sky)}
+.card-icon [data-lucide]{width:20px;height:20px;stroke-width:2}
+.card-head-info{flex:1;min-width:0}
+.card-head-info h3{font-size:.91rem;font-weight:800;color:var(--text-main)}
+.card-head-info p{font-size:.71rem;color:var(--text-light);margin-top:2px;font-weight:500}
+.card-toggle{color:var(--text-light);display:flex;transition:.25s;flex-shrink:0}
+.card-toggle [data-lucide]{width:18px;height:18px;stroke-width:2.5}
+.card-toggle.open{transform:rotate(180deg)}
+.card-body{display:none;padding:15px 15px 17px;border-top:1px solid var(--border)}
+.card-body.show{display:block}
+.spot-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px;border:1px solid var(--border);background:#F0EDF8}
+.card-desc{font-size:.84rem;line-height:1.85;color:var(--text-sub);margin-bottom:13px}
+.card-highlights{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.hl-item{display:flex;align-items:flex-start;gap:9px;font-size:.81rem;line-height:1.75;color:var(--text-sub)}
+.hl-dot{width:5px;height:5px;border-radius:50%;background:var(--ajisai-mid);flex-shrink:0;margin-top:9px}
+.tip-row{background:var(--gold-pale);border-radius:10px;padding:10px 12px;font-size:.79rem;color:#7A5000;display:flex;align-items:flex-start;gap:8px;line-height:1.7;margin-bottom:8px}
+.tip-row [data-lucide]{width:15px;height:15px;flex-shrink:0;margin-top:2px;color:var(--gold)}
+.warn-row{background:#FEF2F2;border-radius:10px;padding:10px 12px;font-size:.79rem;color:#9B1C1C;display:flex;align-items:flex-start;gap:8px;line-height:1.7;margin-bottom:8px;border-left:3px solid var(--coral)}
+.warn-row [data-lucide]{width:15px;height:15px;flex-shrink:0;margin-top:2px;color:var(--coral)}
+.callout-row{border-radius:10px;padding:10px 12px;font-size:.79rem;display:flex;align-items:flex-start;gap:8px;line-height:1.7;margin-bottom:8px;border-left:3px solid}
+.callout-row [data-lucide]{width:15px;height:15px;flex-shrink:0;margin-top:2px}
+.callout-row strong{font-weight:800}
+.callout-row.tip{background:var(--gold-pale);color:#7A5000;border-left-color:var(--gold)}
+.callout-row.tip [data-lucide]{color:var(--gold)}
+.callout-row.water{background:var(--sky-pale);color:#1e3a6e;border-left-color:var(--sky)}
+.callout-row.water [data-lucide]{color:var(--sky)}
+.callout-row.rain{background:#EEF2FF;color:#37306B;border-left-color:var(--ajisai-mid)}
+.callout-row.rain [data-lucide]{color:var(--ajisai-mid)}
+.callout-row.warn{background:#FEF2F2;color:#9B1C1C;border-left-color:var(--coral)}
+.callout-row.warn [data-lucide]{color:var(--coral)}
+.price-badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold-pale);border:1px solid rgba(201,152,60,.35);border-radius:20px;padding:5px 12px;font-size:.74rem;font-weight:700;color:var(--gold);margin-bottom:12px}
+.price-badge [data-lucide]{width:13px;height:13px}
+.dish-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.dish-item{display:flex;justify-content:space-between;align-items:center;font-size:.81rem;padding:7px 10px;background:#FAFAFA;border-radius:8px;border:1px solid var(--border);gap:8px}
+.dish-price{font-weight:700;color:var(--ajisai-deep);font-size:.77rem;flex-shrink:0}
+.must-badge{font-size:.59rem;background:var(--gold);color:#fff;border-radius:4px;padding:2px 6px;margin-left:5px;font-weight:700;vertical-align:middle}
+.timeline{padding:0 16px 8px;position:relative}
+.tl-item{display:flex;gap:13px;padding:11px 0;border-bottom:1px dashed var(--border);font-size:.84rem}
+.tl-item:last-child{border-bottom:none}
+.tl-time{font-size:.69rem;font-weight:800;color:var(--ajisai-deep);min-width:50px;padding-top:3px;flex-shrink:0;letter-spacing:.02em}
+.tl-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:7px}
+.tl-text{line-height:1.65;flex:1}
+.tl-text strong{color:var(--castle);font-weight:800}
+.tl-text small{display:block;color:var(--text-light);font-size:.74rem;margin-top:2px;line-height:1.5}
+.timeline-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:9px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(107,95,160,.10);background:#F0EDF8}
+.info-box{margin:14px 16px;border-radius:12px;padding:14px 16px;font-size:.83rem;line-height:1.8}
+.info-box.warn{background:var(--gold-pale);border:1px solid rgba(201,152,60,.3);border-left:4px solid var(--coral);color:#7A4500}
+.info-box.info{background:var(--sky-pale);border:1px solid rgba(91,164,207,.3);border-left:4px solid var(--sky);color:#1e3a6e}
+.info-box.green{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #22C55E;color:#166534}
+.info-box h4{font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:7px;font-size:.87rem}
+.info-box h4 [data-lucide]{width:16px;height:16px;flex-shrink:0}
+.note-card{background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--ajisai-light);color:var(--text-sub);box-shadow:var(--shadow)}
+.note-card h4{color:var(--castle)}
+.note-card h5{font-size:.82rem;color:var(--castle);margin:12px 0 6px;font-weight:900}
+.note-card h5:first-of-type{margin-top:2px}
+.note-card ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.note-card li{position:relative;padding-left:14px;color:var(--text-sub);line-height:1.7}
+.note-card li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.note-card strong{color:var(--text-main)}
+.check-list{padding:0 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.packing-toolbar{position:sticky;top:52px;z-index:20;margin:0 16px 16px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.96);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px;backdrop-filter:blur(10px)}
+.packing-progress{font-size:.76rem;font-weight:800;color:var(--castle);line-height:1.4}
+.packing-progress small{display:block;color:var(--text-light);font-size:.64rem;font-weight:600}
+.packing-actions{display:flex;gap:7px;flex-shrink:0}
+.packing-btn{border:1px solid var(--border);border-radius:9px;padding:8px 12px;background:#fff;color:var(--castle);font-size:.72rem;font-weight:800;cursor:pointer}
+.packing-btn.primary{background:var(--castle);border-color:var(--castle);color:#fff}
+.packing-btn[hidden]{display:none}
+.packing-shortcuts{display:flex;gap:8px;margin:-6px 16px 16px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:none}
+.packing-shortcuts::-webkit-scrollbar{display:none}
+.packing-shortcut{min-width:118px;flex:1;border:1px solid var(--border);border-radius:12px;background:#fff;padding:9px 10px;color:var(--castle);text-align:left;cursor:pointer;box-shadow:0 2px 8px rgba(107,95,160,.07)}
+.packing-shortcut span{display:block;font-size:.69rem;font-weight:800;white-space:nowrap}
+.packing-shortcut strong{display:block;margin-top:3px;color:var(--gold);font-size:.78rem;font-weight:900}
+.packing-layer{margin:0 16px 18px;border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.packing-layer-head{padding:14px 16px;background:linear-gradient(135deg,var(--ajisai-pale),var(--sky-pale));display:flex;align-items:center;gap:10px;color:var(--castle)}
+.packing-layer-head [data-lucide]{width:22px;height:22px}
+.packing-layer-head strong{display:block;font-size:.95rem}
+.packing-layer-head span{display:block;margin-top:2px;color:var(--text-sub);font-size:.68rem}
+.packing-person{padding:14px 14px 4px}
+.packing-person+.packing-person{border-top:1px solid var(--border)}
+.packing-person-title{display:flex;align-items:center;gap:7px;margin-bottom:9px;color:var(--ajisai-deep);font-size:.78rem;font-weight:900;letter-spacing:.06em}
+.packing-person-title [data-lucide]{width:16px;height:16px}
+.packing-group-title{margin:12px 2px 6px;color:var(--text-light);font-size:.64rem;font-weight:900;letter-spacing:.12em}
+.packing-items{display:grid;gap:7px;margin-bottom:12px}
+.packing-item{display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);transition:.15s}
+.packing-item input{width:19px;height:19px;margin:1px 0 0;accent-color:var(--gold);flex-shrink:0}
+.packing-item input:disabled{opacity:.55}
+.packing-item span{font-size:.78rem;font-weight:700;color:var(--text-main);line-height:1.45}
+.packing-item.done{background:#F4F8F2;border-color:#C9DBC3}
+.packing-item.done span{text-decoration:line-through;color:var(--text-light)}
+.packing-message{min-height:18px;margin:0 16px 14px;color:var(--text-light);font-size:.7rem;text-align:center}
+.packing-message.error{color:var(--coral)}
+.check-item{background:var(--bg-card);border-radius:12px;border:1px solid var(--border);padding:12px 16px;display:flex;align-items:flex-start;gap:12px}
+.check-item.done{background:var(--ajisai-pale);border-color:var(--ajisai-light)}
+.check-status{font-size:.62rem;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:4px 7px;line-height:1;flex-shrink:0;margin-top:3px}
+.check-status.todo{background:var(--gold-pale);color:#8A5B00;border:1px solid rgba(201,152,60,.35)}
+.check-status.done{background:#E8F5EE;color:#137047;border:1px solid rgba(34,197,94,.28)}
+.check-item-text{font-size:.84rem;line-height:1.6}
+.check-item-text strong{display:block;font-weight:800;margin-bottom:2px;color:var(--text-main)}
+.check-item-text span{color:var(--text-light);font-size:.77rem}
+.check-item.done .check-item-text{opacity:.68}
+.check-item.done .check-item-text strong{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(91,95,160,.45)}
+.status-check-list{padding:0 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.status-check-item{cursor:pointer;transition:.15s}
+.status-check-item input{width:19px;height:19px;margin:3px 0 0;accent-color:var(--gold);flex-shrink:0}
+.status-check-item input:disabled{opacity:.55}
+.status-check-item.done{background:var(--ajisai-pale);border-color:var(--ajisai-light)}
+.status-check-item.done .check-item-text{opacity:.68}
+.status-check-item.done .check-item-text strong{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(91,95,160,.45)}
+.prep-check-actions{display:flex;justify-content:flex-end;gap:7px;flex-shrink:0}
+.status-check-list .packing-message{margin:0;min-height:18px}
+.status-check-list .packing-message:empty{display:none}
+.budget-table{margin:0 16px 16px;background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}
+.bt-row{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);font-size:.83rem;gap:8px}
+.bt-row:last-child{border-bottom:none;font-weight:800;background:var(--gold-pale);color:var(--castle)}
+.bt-row .price{font-weight:700;color:var(--ajisai-deep);flex-shrink:0}
+.bt-row:last-child .price{color:var(--gold)}
+.weather-table .bt-row{align-items:flex-start}
+.weather-date{font-weight:900;color:var(--castle);min-width:72px;flex-shrink:0}
+.weather-detail{flex:1;color:var(--text-sub);line-height:1.55}
+.weather-main{display:flex;align-items:center;gap:9px}
+.weather-icon{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.weather-icon img{width:28px;height:28px;display:block}
+.weather-detail strong{display:block;color:var(--text-main);font-size:.84rem;margin-bottom:2px}
+.weather-meta{font-size:.74rem;color:var(--text-light)}
+.weather-source{margin:-6px 18px 16px;color:var(--text-light);font-size:.68rem;line-height:1.55}
+.shop-card{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);margin:0 16px 14px;overflow:hidden}
+.shop-head{padding:12px 16px;background:var(--ajisai-pale);border-bottom:1px solid var(--ajisai-light);font-weight:800;font-size:.87rem;color:var(--ajisai-deep);display:flex;align-items:center;gap:8px}
+.shop-head [data-lucide]{width:16px;height:16px}
+.shop-item-row{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);font-size:.82rem;gap:8px}
+.shop-item-row:last-child{border-bottom:none}
+.shop-item-main{display:flex;align-items:center;gap:10px;min-width:0}
+.shop-item-main span:first-child{min-width:0}
+.shop-thumb{width:88px;height:88px;max-width:88px;max-height:88px;border-radius:10px;object-fit:contain;border:1px solid var(--border);background:#fff;flex-shrink:0;cursor:pointer}
+.image-modal{display:none;position:fixed;inset:0;z-index:300;background:rgba(10,8,24,.78);align-items:center;justify-content:center;padding:24px}
+.image-modal.show{display:flex}
+.image-modal-panel{position:relative;width:min(92vw,520px);max-height:86vh}
+.image-modal-panel img{display:block;width:100%;height:min(64vh,520px);max-width:520px;max-height:520px;object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.image-modal-close{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border:none;border-radius:999px;background:#fff;color:var(--castle);font-size:1.35rem;font-weight:900;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}
+.image-modal-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:none;border-radius:999px;background:rgba(255,255,255,.92);color:var(--castle);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}
+.image-modal-nav [data-lucide]{width:22px;height:22px}
+.image-modal-prev{left:-16px}
+.image-modal-next{right:-16px}
+.image-modal-caption{margin-top:10px;background:#fff;border-radius:12px;padding:10px 14px;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.24)}
+.image-modal-caption strong{display:block;color:var(--castle);font-size:.9rem;line-height:1.45}
+.image-modal-caption span{display:block;color:var(--text-light);font-size:.75rem;font-weight:800;margin-top:2px}
+.shop-tag{display:inline-block;white-space:nowrap;word-break:keep-all;font-size:.62rem;background:var(--sky-pale);color:var(--sky);border-radius:4px;padding:2px 6px;margin:3px 0 0 5px;font-weight:700;border:1px solid var(--sky-light)}
+.shop-p{font-weight:700;color:var(--text-light);font-size:.77rem;flex-shrink:0}
+.route-map{margin:0 16px 4px;background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:14px 16px 16px;overflow-x:auto}
+.rm-title{font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--ajisai-deep);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.rm-title [data-lucide]{width:14px;height:14px}
+.rm-stops{display:flex;align-items:flex-start;gap:0;min-width:max-content}
+.rm-stop{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:72px}
+.rm-dot{width:11px;height:11px;border-radius:50%;background:var(--ajisai-mid);border:2px solid #fff;box-shadow:0 0 0 2px var(--ajisai-light);flex-shrink:0}
+.rm-dot.s{background:var(--gold);box-shadow:0 0 0 2px rgba(201,152,60,.5)}
+.rm-dot.e{background:var(--coral);box-shadow:0 0 0 2px rgba(232,118,90,.4)}
+.rm-label{font-size:.68rem;font-weight:700;color:var(--text-main);text-align:center;line-height:1.35;max-width:72px}
+.rm-label small{display:block;font-size:.6rem;color:var(--text-light);font-weight:600;margin-top:1px}
+.rm-line{width:36px;height:2px;background:linear-gradient(90deg,var(--ajisai-light),var(--ajisai-mid));margin-top:4px;position:relative;flex-shrink:0}
+.rm-line::after{content:"";position:absolute;right:-4px;top:-3px;border-left:6px solid var(--ajisai-mid);border-top:3px solid transparent;border-bottom:3px solid transparent}
+
+.map-label {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0,0,0,.15);
+}
+.leaflet-tooltip-top:before { display:none; }
+.map-tip{background:#fff;border:1px solid #ccc;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:600;color:#333;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)}.map-tip::before{display:none}
+.version-stamp{border:1px solid rgba(201,152,60,.36);background:var(--gold-pale);color:#7A5000;padding:8px 13px;font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.5;text-align:center;border-bottom:1px solid rgba(201,152,60,.28)}
+.version-stamp [data-lucide]{width:15px;height:15px;flex-shrink:0;color:var(--gold)}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div style="position:relative;z-index:100;background:#fff3cd;color:#664d03;padding:9px 14px;text-align:center;font-size:.78rem;font-weight:700;border-bottom:1px solid #ffecb5">GitHub Pages 緊急備份版：行李進度只儲存在目前這支手機，不含私人訂位與住宿資料。</div>
+<nav class="top-nav">
+  <div class="nav-title" id="navTitle">名古屋慶生慢旅</div>
+  <div class="nav-edit-actions" id="tipsEditActions" hidden>
+    <button class="packing-btn" id="prepCancel" type="button" onclick="cancelPackingEdit()" hidden>取消</button>
+    <button class="packing-btn primary" id="prepEdit" type="button" onclick="startPackingEdit()">編輯</button>
+    <button class="packing-btn primary" id="prepSave" type="button" onclick="savePackingState()" hidden>儲存</button>
+  </div>
+</nav>
+<div class="version-stamp"><i data-lucide="clock"></i>最後更新：2026-06-04 23:40（台北時間）</div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <span class="hero-kana">NAGOYA · 2026</span>
+    <h1>名古屋<br><span>大福 &amp; 摳摳拿</span><br>慶生慢旅</h1>
+    <p class="hero-sub">6月13日（六）— 6月19日（五）· 七天六夜</p>
+    <div class="hero-divider"></div>
+    <div class="hero-pills">
+      <span class="pill"><i data-lucide="users"></i>8人同行</span>
+      <span class="pill"><i data-lucide="bus"></i>9人座包車</span>
+      <span class="pill"><i data-lucide="home"></i>東櫻住宿</span>
+      <span class="pill"><i data-lucide="gift"></i>兩寶慶生</span>
+    </div>
+	  </div>
+	  <div class="alert alert-warn"><i data-lucide="alert-triangle"></i>多個熱門餐廳 &amp; 景點需提前預約！請立即查看行程確認預訂。</div>
+  <div class="alert alert-rain"><i data-lucide="cloud-rain"></i>6月為名古屋梅雨季，請備雨具。紫陽花盛開中，雨天賞花別有風情。</div>
+  <div class="sec-title">行程總覽</div>
+  <div class="stats">
+    <div class="stat"><div class="si"><i data-lucide="landmark"></i></div><div class="sv">8+</div><div class="sl">景點</div></div>
+    <div class="stat"><div class="si"><i data-lucide="utensils"></i></div><div class="sv">2次</div><div class="sl">頂級大餐</div></div>
+    <div class="stat"><div class="si"><i data-lucide="ferris-wheel"></i></div><div class="sv">2座</div><div class="sl">親子樂園</div></div>
+  </div>
+  <div class="sec-title">每日行程</div>
+  <div class="day-list">
+    <div class="day-card" onclick="showDay(1)">
+      <div class="day-card-inner">
+        <div class="day-num-badge">1</div>
+        <div class="day-card-info">
+          <div class="day-card-title"><i data-lucide="plane"></i>啟航！抵達今池</div>
+          <div class="day-card-date">6月13日（六）</div>
+          <div class="day-card-sub">11:00 自駕前往機場停車場 · MaxValu 超市開趴</div>
+        </div>
+        <div class="day-card-arrow"><i data-lucide="chevron-right"></i></div>
+      </div>
+    </div>
+    <div class="day-card special" onclick="showDay(2)">
+      <div class="day-card-inner">
+        <div class="day-num-badge">2</div>
+        <div class="day-card-info">
+          <div class="day-card-title"><i data-lucide="landmark"></i>全員合體 · 鰻魚盛宴</div>
+          <div class="day-card-date">6月14日（日）</div>
+          <div class="day-card-sub">名古屋城 · 金鯱橫丁 · 蓬萊軒</div>
+        </div>
+        <div class="day-card-arrow"><i data-lucide="chevron-right"></i></div>
+      </div>
+    </div>
+    <div class="day-card" onclick="showDay(3)">
+      <div class="day-card-inner">
+        <div class="day-num-badge">3</div>
+        <div class="day-card-info">
+          <div class="day-card-title"><i data-lucide="layers"></i>樂高童心 · 積木夢想</div>
+          <div class="day-card-date">6月15日（一）</div>
+          <div class="day-card-sub">高岳出發 · LEGOLAND · 名古屋站晚餐</div>
+        </div>
+        <div class="day-card-arrow"><i data-lucide="chevron-right"></i></div>
+      </div>
+    </div>
+    <div class="day-card" onclick="showDay(4)">
+      <div class="day-card-inner">
+        <div class="day-num-badge">4</div>
+        <div class="day-card-info">
+          <div class="day-card-title"><i data-lucide="train-front"></i>科學探索 · 則武花園</div>
+          <div class="day-card-date">6月16日（二）</div>
+          <div class="day-card-sub">科學館 · 一蘭 · AEON · 黑毛和牛三吃</div>
+        </div>
+        <div class="day-card-arrow"><i data-lucide="chevron-right"></i></div>
+      </div>
+    </div>
+    <div class="day-card birthday" onclick="showDay(5)">
+      <div class="day-card-inner">
+        <div class="day-num-badge">5</div>
+        <div class="day-card-info">
+          <div class="day-card-title"><i data-lucide="cake"></i>慶生重頭戲！飛驒牛</div>
+          <div class="day-card-date">6月17日（三）</div>
+          <div class="day-card-sub">熱田神宮 · 宮きしめん · 白鳥庭園 · 馬喰一代</div>
+        </div>
+        <div class="day-card-arrow"><i data-lucide="chevron-right"></i></div>
+      </div>
+    </div>
+    <div class="day-card" onclick="showDay(6)">
+      <div class="day-card-inner">
+        <div class="day-num-badge">6</div>
+        <div class="day-card-info">
+          <div class="day-card-title"><i data-lucide="shopping-bag"></i>採買衝刺 · 依依不捨</div>
+          <div class="day-card-date">6月18日（四）</div>
+          <div class="day-card-sub">9:00 豐田館 · Solo Pizza · 大須觀音 · 鳥ぶら</div>
+        </div>
+        <div class="day-card-arrow"><i data-lucide="chevron-right"></i></div>
+      </div>
+    </div>
+    <div class="day-card hero-d" onclick="showDay(7)">
+      <div class="day-card-inner">
+        <div class="day-num-badge">7</div>
+        <div class="day-card-info">
+          <div class="day-card-title"><i data-lucide="shield-check"></i>英雄派對 · 包車歸途</div>
+          <div class="day-card-date">6月19日（五）</div>
+          <div class="day-card-sub">9:00包車 · 麵包超人館 · 長島 Outlet · 返台</div>
+        </div>
+        <div class="day-card-arrow"><i data-lucide="chevron-right"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 1 -->
+
+<div class="page" id="page-day1">
+<div style="margin:0 16px 12px;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(107,95,160,.10);border:1px solid #E0DCF0;position:relative;z-index:0">
+<div style="background:#F0EDF8;padding:8px 14px 6px;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#5B7FA8">📍 今日移動路線</div>
+<div id="map-day1" style="height:220px;width:100%"></div>
+</div>
+<script>window._mapInits=window._mapInits||{};window._mapInits['day1']=function(){if(!window.L||window._mapInited&&window._mapInited['day1'])return;window._mapInited=window._mapInited||{};window._mapInited['day1']=true;var m=L.map('map-day1',{zoomControl:true,scrollWheelZoom:false});L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB © OSM',maxZoom:18}).addTo(m);var s=[{name:'中部國際機場',latlng:[34.858,136.812]},{name:'東櫻住宿',latlng:[35.1726,136.9216]}];var ll=s.map(function(x){return x.latlng;});L.polyline(ll,{color:'#5B7FA8',weight:3,opacity:0.85}).addTo(m);s.forEach(function(x,i){var c=i===0?'#F5A623':(i===s.length-1?'#E05C5C':'#5B7FA8');L.marker(x.latlng,{icon:L.divIcon({html:'<div style="background:'+c+';width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',iconSize:[14,14],iconAnchor:[7,7],className:''})}).addTo(m).bindTooltip(x.name,{permanent:true,direction:'top',offset:[0,-8],className:'map-tip'});});window._maps=window._maps||{};window._maps['day1']=window._maps['day1']||{};window._maps['day1'].map=m;var b=L.polyline(ll).getBounds().pad(0.25);window._maps['day1'].bounds=b;setTimeout(function(){m.invalidateSize();m.fitBounds(b);},100);};</script>
+<div class="sec-title">✈ 去程班機</div>
+<div style="margin:0 16px 16px;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(107,95,160,.10);border:1px solid var(--border)">
+  <div style="background:linear-gradient(135deg,var(--castle) 0%,var(--ajisai-deep) 100%);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;color:#fff">
+    <div style="font-size:1rem;font-weight:900;letter-spacing:.08em">JX838</div>
+    <div style="font-size:.72rem;opacity:.85">STARLUX AIRLINES 星宇航空</div>
+  </div>
+  <div style="background:#fff;padding:14px 16px;display:flex;align-items:center;gap:8px">
+    <div style="text-align:center;min-width:64px">
+      <div style="font-size:1.35rem;font-weight:900;color:var(--castle)">14:55</div>
+      <div style="font-size:.82rem;font-weight:800">TPE</div>
+      <div style="font-size:.7rem;color:var(--text-sub)">桃園 T1</div>
+    </div>
+    <div style="flex:1;text-align:center">
+      <div style="font-size:.68rem;color:var(--text-light);margin-bottom:3px">2h 50m</div>
+      <div style="border-top:2px dashed var(--border);position:relative"><span style="position:absolute;right:0;top:-9px;font-size:.9rem">✈</span></div>
+      <div style="font-size:.65rem;margin-top:4px;color:var(--text-light)">2026年6月13日</div>
+    </div>
+    <div style="text-align:center;min-width:64px">
+      <div style="font-size:1.35rem;font-weight:900;color:var(--castle)">18:45</div>
+      <div style="font-size:.82rem;font-weight:800">NGO</div>
+      <div style="font-size:.7rem;color:var(--text-sub)">中部 T1</div>
+    </div>
+  </div>
+  <div class="budget-table" style="border-top:1px solid var(--border);border-radius:0">
+    <div class="bt-row"><span>艙等</span><span class="price">S</span></div>
+    <div class="bt-row"><span>行李額度</span><span class="price">1PC</span></div>
+    <div class="bt-row"><span>Fare basis</span><span class="price">SLTNJTW/WEB</span></div>
+  </div>
+</div>
+<div class="timeline">
+    <div class="tl-item"><div class="tl-time">11:00</div><div class="tl-dot"></div><div class="tl-text"><strong>納福全家開車出發前往機場周邊停車場</strong><small>停好車後搭接駁前往桃園機場 T1。停車場預約：<a href="https://pcc.youparking.com.tw/parkingreserve/#/reservedindex/4" target="_blank" rel="noopener">YouParking 預約頁</a></small></div></div>
+    <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-dot"></div><div class="tl-text"><strong>和阿公阿媽在 T1 星宇櫃檯見面</strong><small>會合後辦理報到與行李托運</small></div></div>
+    <div class="tl-item"><div class="tl-time">14:55</div><div class="tl-dot"></div><div class="tl-text"><strong>JX838 桃園 T1 起飛</strong></div></div>
+    <div class="tl-item"><div class="tl-time">18:45</div><div class="tl-dot"></div><div class="tl-text"><strong>抵達 NGO 中部國際空港（Centrair）T1</strong><small>抵達後搭乘機場接送專車；私人預約資料請查看原站或個人紀錄</small><img class="timeline-photo" src="assets/img/centrair-airport.jpg" alt="中部國際機場代表圖片" loading="lazy"></div></div>
+    <div class="tl-item"><div class="tl-time">預計 20:00</div><div class="tl-dot"></div><div class="tl-text"><strong>抵達櫻住宿</strong><small>住宿可入住時間為 6/13（六）下午 4:00。納福準備洗洗睡，其他人先休息視狀況逛超市</small></div></div>
+    <div class="tl-item"><div class="tl-time">晚上</div><div class="tl-dot"></div><div class="tl-text"><strong>MaxValu 今池店（24H）採購</strong><small>日本超市食材品質驚人，可先採買和牛、日本鮮乳、哈密瓜、水蜜桃</small></div></div>
+  </div>
+  <div class="info-box info">
+    <h4><i data-lucide="home"></i>住宿資訊</h4>
+    <div>📍 精確住宿地址：請查看原站或個人訂房紀錄</div>
+    <div>🕓 入住：6/13（六）下午 4:00</div>
+    <div>🧳 退房：6/19（五）上午 10:00</div>
+  </div>
+  <div class="info-box green">
+    <h4><i data-lucide="lightbulb"></i>小貼士</h4>
+    今天重點是安全抵達、安頓。大福和摳摳拿的推車、嬰兒用品先整理好，確認住宿提供的嬰兒床是否符合需求。超市採買時可順便買好隔天 Komeda 早餐前的零食備用。
+  </div>
+
+</div>
+
+<!-- DAY 2 -->
+
+<div class="page" id="page-day2">
+<div style="margin:0 16px 12px;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(107,95,160,.10);border:1px solid #E0DCF0;position:relative;z-index:0">
+<div style="background:#F0EDF8;padding:8px 14px 6px;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#5B7FA8">📍 今日移動路線</div>
+<div id="map-day2" style="height:220px;width:100%"></div>
+</div>
+<script>window._mapInits=window._mapInits||{};window._mapInits['day2']=function(){if(!window.L||window._mapInited&&window._mapInited['day2'])return;window._mapInited=window._mapInited||{};window._mapInited['day2']=true;var m=L.map('map-day2',{zoomControl:true,scrollWheelZoom:false});L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB © OSM',maxZoom:18}).addTo(m);var s=[{name:'東櫻住宿',latlng:[35.1726,136.9216]},{name:'客美多錦東櫻',latlng:[35.1707327,136.9169084]},{name:'東櫻住宿',latlng:[35.1726,136.9216]},{name:'名古屋城',latlng:[35.185,136.899]},{name:'矢場味噌豬排橫丁',latlng:[35.1828827,136.8991995]},{name:'蓬萊軒松坂屋',latlng:[35.161,136.906]},{name:'東櫻住宿',latlng:[35.1726,136.9216]}];var ll=s.map(function(x){return x.latlng;});L.polyline(ll,{color:'#5B7FA8',weight:3,opacity:0.85}).addTo(m);s.forEach(function(x,i){var c=i===0?'#F5A623':(i===s.length-1?'#E05C5C':'#5B7FA8');L.marker(x.latlng,{icon:L.divIcon({html:'<div style="background:'+c+';width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',iconSize:[14,14],iconAnchor:[7,7],className:''})}).addTo(m).bindTooltip(x.name,{permanent:true,direction:'top',offset:[0,-8],className:'map-tip'});});window._maps=window._maps||{};window._maps['day2']=window._maps['day2']||{};window._maps['day2'].map=m;var b=L.polyline(ll).getBounds().pad(0.25);window._maps['day2'].bounds=b;setTimeout(function(){m.invalidateSize();m.fitBounds(b);},100);};</script>
+<div class="timeline">
+    <div class="tl-item"><div class="tl-time">早餐</div><div class="tl-dot"></div><div class="tl-text"><strong>客美多咖啡 錦東櫻店</strong><small>外帶買回民宿吃，保留早上整理與小孩吃飯彈性</small></div></div>
+    <div class="tl-item"><div class="tl-time">移動</div><div class="tl-dot"></div><div class="tl-text"><strong>早餐後：住宿 → 名古屋城</strong><small>從民宿搭地鐵前往，約 20 分鐘</small></div></div>
+    <div class="tl-item"><div class="tl-time">上午</div><div class="tl-dot"></div><div class="tl-text"><strong>名古屋城 + 本丸御殿</strong><small>建議開館後早點進場，避開人潮</small></div></div>
+    <div class="tl-item"><div class="tl-time">午餐</div><div class="tl-dot"></div><div class="tl-text"><strong>金鯱橫丁 + 矢場味噌豬排 橫丁店</strong><small>名古屋城參觀完後逛旁邊的金鯱橫丁，順便吃午餐</small></div></div>
+    <div class="tl-item"><div class="tl-time">移動</div><div class="tl-dot"></div><div class="tl-text"><strong>金鯱橫丁 → 蓬萊軒 松坂屋店</strong><small>午餐後搭地鐵前往，先排隊拿入席券</small></div></div>
+    <div class="tl-item"><div class="tl-time">下午</div><div class="tl-dot"></div><div class="tl-text"><strong>先到蓬萊軒 松坂屋店拿入席券，再逛榮商圈</strong><small>附近就是榮商圈，可用等待時間散步逛街</small></div></div>
+    <div class="tl-item"><div class="tl-time">晚餐</div><div class="tl-dot"></div><div class="tl-text"><strong>【大餐①】蓬萊軒 松坂屋店</strong><small>吃完搭車回民宿收工</small></div></div>
+  </div>
+  <div class="sec-title">景點介紹</div>
+  <div class="card-list">
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-spot"><i data-lucide="landmark"></i></div>
+        <div class="card-head-info"><h3>名古屋城 + 本丸御殿</h3><p>約 2-3 小時 · 推車友善</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/nagoya-castle.jpg" alt="名古屋城代表照片" loading="lazy">
+        <div class="card-desc">名古屋城建於1612年，是德川家康為其九男義直修建的居城，也是德川幕府時代規模最大的城堡之一。天守閣頂端那對金鯱（金色虎頭魚）是名古屋最著名的地標，象徵避火消災。本丸御殿是近年耗時十年完成的重建之作，2018年全面開放，被譽為「日本最美的復原古建築」，內有華麗描金障壁畫和精緻彩繪天花板。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div>本丸御殿：仔細看每間房間的障壁畫，每幅都是不同的鳥、花、動物主題</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>外觀：從二之丸廣場拍天守閣全景最經典</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>石垣：城牆上刻有各大名家紋的石頭，可以找找看</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>大福看點：金色大鯱 + 換穿武士裝拍照體驗</div></div>
+        </div>
+        <div class="warn-row"><i data-lucide="alert-triangle"></i>本丸御殿 6/14 上午現場購票即可。天守閣因修復工程目前暫停開放，請出發前確認最新狀況。</div>
+      </div>
+    </div>
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-spot"><i data-lucide="utensils"></i></div>
+        <div class="card-head-info"><h3>金鯱橫丁</h3><p>約 30-60 分鐘 · 免費入場</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/kinshachi-yokocho.jpg" alt="金鯱橫丁代表照片" loading="lazy">
+        <div class="card-desc">位於名古屋城東南方的美食廣場，以城堡屋頂上的金鯱命名。廣場分為「宗春ゾーン」和「義直ゾーン」兩區，匯集名古屋傳統小吃，如味噌串炸、手羽先、天むす、名古屋冰淇淋等，讓你在城下輕鬆品嚐名古屋美食精華。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div>午餐主線：矢場味噌豬排 橫丁店，直接在名古屋城旁解決</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>必嚐：味噌串炸（どて串）、名古屋特色冰淇淋</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>天むす：名古屋特有的炸蝦飯糰，這裡有老店</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>適合帶小朋友邊逛邊吃，無壓力</div></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>名古屋城參觀後直接接午餐，少一次大移動，對長輩和小孩都比較穩。</div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-title">餐廳詳情</div>
+  <div class="card-list">
+    <div class="rest-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-rest"><i data-lucide="coffee"></i></div>
+        <div class="card-head-info"><h3>客美多咖啡（早餐）</h3><p>錦東櫻店 · 外帶回民宿</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/komeda.jpg" alt="客美多咖啡代表照片" loading="lazy">
+        <div class="price-badge"><i data-lucide="banknote"></i>預估每人 ¥600–1,200</div>
+        <div class="card-desc">客美多咖啡是發源於名古屋的連鎖咖啡廳，1968年創業，以「モーニングサービス（Morning Service）」聞名全日本。這天改成到錦東櫻店外帶買回民宿吃，讓長輩和小孩不用一早在店內久坐，吃完再從民宿搭地鐵去名古屋城。</div>
+        <div class="dish-list">
+          <div class="dish-item"><span>晨間套餐（飲料＋吐司＋蛋）<span class="must-badge">必點</span></span><span class="dish-price">¥600起</span></div>
+          <div class="dish-item"><span>エッグサラダトースト（蛋沙拉吐司）</span><span class="dish-price">¥880</span></div>
+          <div class="dish-item"><span>シロノワール（招牌奶油方形麵包）</span><span class="dish-price">¥680</span></div>
+          <div class="dish-item"><span>冰淇淋紅豆聖代（夏季限定）</span><span class="dish-price">¥680</span></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i><a href="https://maps.app.goo.gl/X2YejFnLAJona9fp6" target="_blank" rel="noopener">Google Maps</a>。外帶回民宿吃，早餐節奏比較不會被小孩吃飯速度綁死。</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-rest"><i data-lucide="utensils"></i></div>
+        <div class="card-head-info"><h3>矢場味噌豬排 橫丁店（午餐）</h3><p>金鯱橫丁 · 名古屋城旁</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/yabaton.jpg" alt="矢場味噌豬排 橫丁店代表照片" loading="lazy">
+        <div class="price-badge"><i data-lucide="banknote"></i>預估每人 ¥1,500–3,000</div>
+        <div class="card-desc">矢場味噌豬排是名古屋名物味噌豬排代表店。橫丁店就在金鯱橫丁，動線上接在名古屋城參觀後最順，不用特地拉回市區找午餐。</div>
+        <div class="dish-list">
+          <div class="dish-item"><span>味噌豬排定食<span class="must-badge">必點</span></span><span class="dish-price">約 ¥1,500起</span></div>
+          <div class="dish-item"><span>味噌豬排丼</span><span class="dish-price">約 ¥1,300起</span></div>
+          <div class="dish-item"><span>小份或單品加點</span><span class="dish-price">視現場菜單</span></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i><a href="https://maps.app.goo.gl/tYMrnH4wzrNVvEeu6" target="_blank" rel="noopener">Google Maps</a>。午餐尖峰可能排隊，參觀完名古屋城後直接過去最省力。</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-rest"><i data-lucide="utensils"></i></div>
+        <div class="card-head-info"><h3>蓬萊軒（晚餐）【大餐①】</h3><p>松坂屋名古屋店 · 鰻魚飯三吃</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/houraiken.jpg" alt="蓬萊軒代表照片" loading="lazy">
+        <div class="price-badge"><i data-lucide="banknote"></i>預估每人 ¥5,000–8,000</div>
+        <div class="card-desc">創業於1873年（明治6年），是名古屋「ひつまぶし（鰻魚飯三吃）」的代名詞。150年老店，以特製炭火燒烤的鰻魚飯聞名，入選米其林推薦餐廳。鰻魚飯三吃是名古屋獨有飲食文化：第一吃原味、第二吃配薬味、第三吃做成茶泡飯，三種風味完全不同。</div>
+        <div class="dish-list">
+          <div class="dish-item"><span>ひつまぶし（鰻魚飯三吃）<span class="must-badge">必點</span></span><span class="dish-price">¥4,500–6,000</span></div>
+          <div class="dish-item"><span>う巻き（鰻魚玉子燒）</span><span class="dish-price">¥1,500</span></div>
+          <div class="dish-item"><span>肝吸い（鰻魚肝清湯）</span><span class="dish-price">¥300</span></div>
+        </div>
+        <div class="warn-row"><i data-lucide="alert-triangle"></i>午餐後先搭地鐵到松坂屋店排隊拿入席券，再去附近榮商圈散步逛街，等時間到再回來吃。</div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>松坂屋百貨店內，交通方便，長輩友善，有電梯直達。吃完直接回民宿休息。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 3 -->
+
+<div class="page" id="page-day3">
+<div style="margin:0 16px 12px;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(107,95,160,.10);border:1px solid #E0DCF0;position:relative;z-index:0">
+<div style="background:#F0EDF8;padding:8px 14px 6px;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#5B7FA8">📍 今日移動路線</div>
+<div id="map-day3" style="height:220px;width:100%"></div>
+</div>
+<script>window._mapInits=window._mapInits||{};window._mapInits['day3']=function(){if(!window.L||window._mapInited&&window._mapInited['day3'])return;window._mapInited=window._mapInited||{};window._mapInited['day3']=true;var m=L.map('map-day3',{zoomControl:true,scrollWheelZoom:false});L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB © OSM',maxZoom:18}).addTo(m);var s=[{"name": "高岳站", "latlng": [35.174, 136.915]}, {"name": "名古屋站", "latlng": [35.171, 136.882]}, {"name": "金城埠頭站", "latlng": [35.049, 136.849]}, {"name": "LEGOLAND", "latlng": [35.056, 136.867]}, {"name": "味仙 JR名古屋駅", "latlng": [35.171, 136.882]}, {"name": "高岳站", "latlng": [35.174, 136.915]}];var ll=s.map(function(x){return x.latlng;});L.polyline(ll,{color:'#5B7FA8',weight:3,opacity:0.85}).addTo(m);s.forEach(function(x,i){var c=i===0?'#F5A623':(i===s.length-1?'#E05C5C':'#5B7FA8');L.marker(x.latlng,{icon:L.divIcon({html:'<div style="background:'+c+';width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',iconSize:[14,14],iconAnchor:[7,7],className:''})}).addTo(m).bindTooltip(x.name,{permanent:true,direction:'top',offset:[0,-8],className:'map-tip'});});window._maps=window._maps||{};window._maps['day3']=window._maps['day3']||{};window._maps['day3'].map=m;var b=L.polyline(ll).getBounds().pad(0.25);window._maps['day3'].bounds=b;setTimeout(function(){m.invalidateSize();m.fitBounds(b);},100);};</script>
+<div class="timeline">
+    <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-dot"></div><div class="tl-text"><strong>高岳站出發</strong><small>搭地鐵前往名古屋站，保留轉乘與小孩步行時間</small></div></div>
+    <div class="tl-item"><div class="tl-time">轉乘</div><div class="tl-dot"></div><div class="tl-text"><strong>名古屋站 → 金城埠頭站</strong><small>在名古屋站轉搭あおなみ線（Aonami Line）到金城埠頭，出站就是 LEGOLAND</small></div></div>
+    <div class="tl-item"><div class="tl-time">10:30</div><div class="tl-dot"></div><div class="tl-text"><strong>抵達 LEGOLAND</strong><small>先確認表演時間與熱門設施，推車與換尿布動線也一起抓好</small></div></div>
+    <div class="tl-item"><div class="tl-time">午餐</div><div class="tl-dot"></div><div class="tl-text"><strong>樂高樂園內用餐</strong><small>以園內餐廳為主，減少中午進出移動</small></div></div>
+    <div class="tl-item"><div class="tl-time">16:00</div><div class="tl-dot"></div><div class="tl-text"><strong>離開 LEGOLAND</strong><small>從金城埠頭站搭あおなみ線回名古屋站</small></div></div>
+    <div class="tl-item"><div class="tl-time">晚餐</div><div class="tl-dot"></div><div class="tl-text"><strong>名古屋站：味仙 JR名古屋駅 うまいもん通り</strong><small><a href="https://maps.app.goo.gl/xX9thcndnM3JqFQFA?g_st=il" target="_blank" rel="noopener">Google Maps</a>。吃完可在名古屋站順路買點心</small></div></div>
+    <div class="tl-item"><div class="tl-time">餐後</div><div class="tl-dot"></div><div class="tl-text"><strong>外帶點心回民宿</strong><small>候選：<a href="https://maps.app.goo.gl/eXZDmhhv2goc2Ttw9?g_st=il" target="_blank" rel="noopener">世界の山ちゃん 新榮店</a>、<a href="https://maps.app.goo.gl/h12oHjq5h8qsT51M8?g_st=il" target="_blank" rel="noopener">ぴよりん Shop</a></small></div></div>
+    <div class="tl-item"><div class="tl-time">回程</div><div class="tl-dot"></div><div class="tl-text"><strong>名古屋站 → 高岳站</strong><small>搭地鐵回高岳站，結束 Day 3</small></div></div>
+  </div>
+  <div class="sec-title">景點介紹</div>
+  <div class="card-list">
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-spot"><i data-lucide="layers"></i></div>
+        <div class="card-head-info"><h3>名古屋 LEGOLAND</h3><p>全天 · 推車友善 · 適合 2-12 歲</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/legoland.jpg" alt="名古屋 LEGOLAND代表照片" loading="lazy">
+        <div class="card-desc">2017年開幕，是日本唯一的 LEGOLAND 主題樂園（現已另有大阪館）。園區以樂高積木為主題打造，分為多個主題區域。雖然園區面積不大，但對 10 歲以下的孩子來說遊玩時間非常充裕。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>DUPLO Valley（大福/摳摳拿必去）</strong>：為幼兒設計的軟性遊樂區，有滑梯、水玩、大型積木，完全適合學前兒童</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>LEGO CITY</strong>：大福可以開小汽車，拿到駕照貼紙，超興奮</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>LEGO NINJAGO</strong>：忍者主題射擊遊戲，大孩子最愛</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>LEGOLAND Discovery Centre 的樂高模型微縮城市，精細度驚人</div></div>
+        </div>
+        <div class="callout-row tip"><i data-lucide="lightbulb"></i><div><strong>攜幼兒貼士：</strong>園區有多處哺乳室、換尿布台、兒童專屬廁所。下午 2-4 點是小孩疲倦期，可先去室內區域或讓小的午睡。</div></div>
+        <div class="callout-row water"><i data-lucide="bottle-water"></i><div><strong>自備水壺：</strong>樂高樂園嚴格禁止攜帶外食（嬰兒食品除外），但可以攜帶水壺 / 水瓶。樂園內餐點費用較高，入園前會檢查隨身行李，記得提醒家人。</div></div>
+        <div class="callout-row rain"><i data-lucide="cloud-rain"></i><div><strong>雨天備案：</strong>如果遇到下雨，樂高樂園有很多室內設施（如：樂高工廠、4D 影院、潛水艇探險等），不用太擔心；但戶外設施可能會因大雨暫停。</div></div>
+        <div class="callout-row warn"><i data-lucide="alert-triangle"></i><div><strong>身高限制：</strong>許多設施有身高限制（通常 80-100cm），建議出發前查官網確認摳摳拿可玩的設施清單。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-title">餐廳詳情</div>
+  <div class="card-list">
+    <div class="rest-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-rest"><i data-lucide="utensils"></i></div>
+        <div class="card-head-info"><h3>味仙 JR名古屋駅店（晚餐）</h3><p>名古屋站 · うまいもん通り</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/misen.jpg" alt="味仙 JR名古屋駅店代表照片" loading="lazy">
+        <div class="price-badge"><i data-lucide="banknote"></i>預估每人 ¥1,500–3,000</div>
+        <div class="card-desc">LEGOLAND 回到名古屋站後直接吃晚餐，不用再拉一段多餘移動。味仙是名古屋台灣拉麵代表店，JR 名古屋駅 うまいもん通り分店在車站內，適合把晚餐接在回程動線上。</div>
+        <div class="dish-list">
+          <div class="dish-item"><span>台灣拉麵<span class="must-badge">必點</span></span><span class="dish-price">約 ¥900起</span></div>
+          <div class="dish-item"><span>青菜炒 / 炒飯 / 餃子</span><span class="dish-price">視現場菜單</span></div>
+          <div class="dish-item"><span>小孩可分食不辣品項</span><span class="dish-price">現場調整</span></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i><a href="https://maps.app.goo.gl/xX9thcndnM3JqFQFA?g_st=il" target="_blank" rel="noopener">Google Maps</a>。吃完可外帶世界の山ちゃん或ぴよりん回民宿。</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-rest"><i data-lucide="shopping-bag"></i></div>
+        <div class="card-head-info"><h3>餐後外帶點心</h3><p>名古屋站周邊 · 回民宿吃</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/nagoya-station-sweets.jpg" alt="餐後外帶點心代表照片" loading="lazy">
+        <div class="card-desc">晚餐後不排硬行程，只順路買點心回民宿。小孩累了就直接回高岳站，體力還可以再買。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div><a href="https://maps.app.goo.gl/eXZDmhhv2goc2Ttw9?g_st=il" target="_blank" rel="noopener">世界の山ちゃん 新榮店</a>：手羽先外帶，大人宵夜很適合</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><a href="https://maps.app.goo.gl/h12oHjq5h8qsT51M8?g_st=il" target="_blank" rel="noopener">ぴよりん Shop</a>：名古屋站人氣小雞布丁點心</div></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>點心是彈性加分，不要為了排隊拖到小孩崩潰；買得到就奇蹟，買不到就直接回民宿。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 4 -->
+
+<div class="page" id="page-day4">
+<div style="margin:0 16px 12px;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(107,95,160,.10);border:1px solid #E0DCF0;position:relative;z-index:0">
+<div style="background:#F0EDF8;padding:8px 14px 6px;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#5B7FA8">📍 今日移動路線</div>
+<div id="map-day4" style="height:220px;width:100%"></div>
+</div>
+<script>window._mapInits=window._mapInits||{};window._mapInits['day4']=function(){if(!window.L||window._mapInited&&window._mapInited['day4'])return;window._mapInited=window._mapInited||{};window._mapInited['day4']=true;var m=L.map('map-day4',{zoomControl:true,scrollWheelZoom:false});L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB © OSM',maxZoom:18}).addTo(m);var s=[{"name": "高岳站/民宿", "latlng": [35.174, 136.915]}, {"name": "名古屋市科學館", "latlng": [35.1650768, 136.8997026]}, {"name": "一蘭 名古屋榮店", "latlng": [35.1659027, 136.9042274]}, {"name": "AEON MALL Noritake", "latlng": [35.1798659, 136.8799137]}, {"name": "則武之森", "latlng": [35.1791153, 136.8812176]}, {"name": "Miyabi Japo", "latlng": [35.1804898, 136.8807816]}, {"name": "高岳站/民宿", "latlng": [35.174, 136.915]}];var ll=s.map(function(x){return x.latlng;});L.polyline(ll,{color:'#5B7FA8',weight:3,opacity:0.85}).addTo(m);s.forEach(function(x,i){var c=i===0?'#F5A623':(i===s.length-1?'#E05C5C':'#5B7FA8');L.marker(x.latlng,{icon:L.divIcon({html:'<div style="background:'+c+';width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',iconSize:[14,14],iconAnchor:[7,7],className:''})}).addTo(m).bindTooltip(x.name,{permanent:true,direction:'top',offset:[0,-8],className:'map-tip'});});window._maps=window._maps||{};window._maps['day4']=window._maps['day4']||{};window._maps['day4'].map=m;var b=L.polyline(ll).getBounds().pad(0.25);window._maps['day4'].bounds=b;setTimeout(function(){m.invalidateSize();m.fitBounds(b);},100);};</script>
+<div class="timeline">
+    <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-dot"></div><div class="tl-text"><strong>民宿出發 → 名古屋市科學館</strong><small>搭計程車前往。<a href="https://maps.app.goo.gl/eecb23KnhQrz4Bwc6" target="_blank" rel="noopener">Google Maps</a></small></div></div>
+    <div class="tl-item"><div class="tl-time">上午</div><div class="tl-dot"></div><div class="tl-text"><strong>名古屋市科學館</strong><small>星象儀、極寒實驗室、放電球、龍捲風；入館先處理星象儀整理券</small></div></div>
+    <div class="tl-item"><div class="tl-time">午餐</div><div class="tl-dot"></div><div class="tl-text"><strong>一蘭 名古屋榮店</strong><small><a href="https://maps.app.goo.gl/sUr3kiM2xiK6ZGrU8" target="_blank" rel="noopener">Google Maps</a>。科學館後銜接午餐，簡單快速</small></div></div>
+    <div class="tl-item"><div class="tl-time">午後</div><div class="tl-dot"></div><div class="tl-text"><strong>一蘭 → AEON MALL Nagoya Noritake Garden</strong><small>午餐後搭計程車前往。<a href="https://maps.app.goo.gl/RrutrAj6kN1PKuvx8" target="_blank" rel="noopener">Google Maps</a></small></div></div>
+    <div class="tl-item"><div class="tl-time">下午</div><div class="tl-dot"></div><div class="tl-text"><strong>逛 AEON MALL 或旁邊則武之森</strong><small>商場、阿卡將、蔦屋書店；天氣好可走到 <a href="https://maps.app.goo.gl/M4tJLPEXkK4cVwwr8" target="_blank" rel="noopener">則武之森</a></small></div></div>
+    <div class="tl-item"><div class="tl-time">晚餐</div><div class="tl-dot"></div><div class="tl-text"><strong>黑毛和牛三吃 Miyabi Japo</strong><small><a href="https://maps.app.goo.gl/abpyYnqpdyp192Dp7" target="_blank" rel="noopener">Google Maps</a>。就在 Noritake Garden 周邊，晚餐後收尾輕鬆</small></div></div>
+    <div class="tl-item"><div class="tl-time">餐後</div><div class="tl-dot"></div><div class="tl-text"><strong>MALL 地下室超市外帶宵夜</strong><small>回民宿前可買飲料、水果、熟食或甜點，視大家體力決定</small></div></div>
+  </div>
+  <div class="sec-title">景點介紹</div>
+  <div class="card-list">
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-spot"><i data-lucide="train-front"></i></div>
+        <div class="card-head-info"><h3>名古屋市科學館</h3><p>上午 · 計程車前往 · 適合大福！</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/science-museum.jpg" alt="名古屋市科學館代表照片" loading="lazy">
+        <div class="card-desc">名古屋市科學館是日本規模最大的科學博物館之一，位於白川公園內。最著名的是擁有世界最大圓頂直徑（35m）的星象儀，官方暱稱「Brother Earth」。館內分為生命館、理工館、宇宙館三大展館，互動展品非常豐富，適合各年齡層。電漿放電球、龍捲風體驗、極寒實驗室（-30°C）都是孩子大人都驚呼的設施。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>Brother Earth 星象儀（世界最大）</strong>：全天域投影，演出約 45 分鐘，非常震撼。需現場抽整理券，入館即去！</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>極寒實驗室（-30°C体験）</strong>：穿上厚外套進去感受南極溫度，大福一定嚇到</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>放電實驗室（人工閃電）</strong>：巨大電漿放電球表演，定時展示，非常壯觀</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>龍捲風模擬裝置</strong>：2層樓高的超大龍捲風實體模擬，是館內最受歡迎的展區</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>大福看點：互動按鈕多、龍捲風、放電球，比任何玩具都刺激</div></div>
+        </div>
+        <div class="callout-row tip"><i data-lucide="sparkles"></i><div><strong>星象廳提醒：</strong>名古屋市科學館擁有全世界最大的星象廳（Planetarium），非常壯觀！但門票非常熱門，如果是當天現場購票，建議一開館就去，否則星象廳的場次很容易售罄。</div></div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i><a href="https://maps.app.goo.gl/eecb23KnhQrz4Bwc6" target="_blank" rel="noopener">Google Maps</a>。星象儀需現場抽整理券，入館第一件事就去抽。</div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>館內有哺乳室，嬰兒車可全程使用。雨天完全不影響，全館室內冷氣。</div>
+      </div>
+    </div>
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-shop"><i data-lucide="shopping-bag"></i></div>
+        <div class="card-head-info"><h3>AEON MALL Nagoya Noritake Garden</h3><p>購物 + 則武之森 + 超市宵夜</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/aeon-noritake.jpg" alt="AEON MALL Nagoya Noritake Garden代表照片" loading="lazy">
+        <div class="card-desc">建在百年前 Noritake 工廠舊址旁，商場內可逛蔦屋書店、阿卡將與生活雜貨；旁邊就是則武之森，天氣舒服時可以走去看紅磚建築與陶瓷展示。晚餐也安排在這一帶，下午不用再大移動。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div>蔦屋書店：拍照點，日系生活雜貨、設計文具值得選購</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>阿卡將：奶粉、紙尿褲、副食品、玩具一次補齊</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><a href="https://maps.app.goo.gl/M4tJLPEXkK4cVwwr8" target="_blank" rel="noopener">則武之森</a>：紅磚建築、陶瓷展示，適合散步拍照</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>MALL 地下室超市：晚餐後可買宵夜、飲料、水果或熟食回民宿</div></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i><a href="https://maps.app.goo.gl/RrutrAj6kN1PKuvx8" target="_blank" rel="noopener">AEON MALL Google Maps</a>。商場有寬敞哺乳室和兒童廁所，推車好進出。</div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-title">餐廳詳情</div>
+  <div class="card-list">
+    <div class="rest-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-rest"><i data-lucide="utensils"></i></div>
+        <div class="card-head-info"><h3>一蘭 名古屋榮店（午餐）</h3><p>榮 · 科學館後快速午餐</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/ichiran.jpg" alt="一蘭 名古屋榮店代表照片" loading="lazy">
+        <div class="price-badge"><i data-lucide="banknote"></i>預估每人 ¥1,000–1,800</div>
+        <div class="card-desc">科學館後到榮吃一蘭，午餐簡單明確、翻桌快，吃完再搭計程車去 AEON MALL Nagoya Noritake Garden。</div>
+        <div class="dish-list">
+          <div class="dish-item"><span>天然豚骨拉麵<span class="must-badge">招牌</span></span><span class="dish-price">約 ¥980起</span></div>
+          <div class="dish-item"><span>替玉 / 半替玉</span><span class="dish-price">視現場菜單</span></div>
+          <div class="dish-item"><span>兒童可分食不辣湯麵</span><span class="dish-price">現場調整</span></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i><a href="https://maps.app.goo.gl/sUr3kiM2xiK6ZGrU8" target="_blank" rel="noopener">Google Maps</a>。如果現場排隊太長，可改在榮周邊快速找替代午餐。</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-rest"><i data-lucide="beef"></i></div>
+        <div class="card-head-info"><h3>黑毛和牛三吃 Miyabi Japo（晚餐）</h3><p>Noritake Garden 周邊 · 和牛重點餐</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/miyabi-japo.jpg" alt="黑毛和牛三吃 Miyabi Japo代表照片" loading="lazy">
+        <div class="price-badge"><i data-lucide="banknote"></i>預估每人 ¥3,000–6,000+</div>
+        <div class="card-desc">晚餐安排在 AEON MALL / 則武之森周邊的 Miyabi Japo，主打黑毛和牛三吃。下午逛完商場或則武之森後不用再跨區移動，直接進晚餐。</div>
+        <div class="dish-list">
+          <div class="dish-item"><span>黑毛和牛三吃<span class="must-badge">主線</span></span><span class="dish-price">視現場菜單</span></div>
+          <div class="dish-item"><span>和牛相關套餐 / 單品</span><span class="dish-price">視現場菜單</span></div>
+          <div class="dish-item"><span>飲料與兒童可分食品項</span><span class="dish-price">現場調整</span></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i><a href="https://maps.app.goo.gl/abpyYnqpdyp192Dp7" target="_blank" rel="noopener">Google Maps</a>。吃完可回 AEON MALL 地下室超市補宵夜。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 5 -->
+
+<div class="page" id="page-day5">
+<div style="margin:0 16px 12px;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(107,95,160,.10);border:1px solid #E0DCF0;position:relative;z-index:0">
+<div style="background:#F0EDF8;padding:8px 14px 6px;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#5B7FA8">📍 今日移動路線</div>
+<div id="map-day5" style="height:220px;width:100%"></div>
+</div>
+<script>window._mapInits=window._mapInits||{};window._mapInits['day5']=function(){if(!window.L||window._mapInited&&window._mapInited['day5'])return;window._mapInited=window._mapInited||{};window._mapInited['day5']=true;var m=L.map('map-day5',{zoomControl:true,scrollWheelZoom:false});L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB © OSM',maxZoom:18}).addTo(m);var s=[{"name":"今池(住宿)","latlng":[35.165,136.937]},{"name":"熱田神宮","latlng":[35.127,136.908]},{"name":"宮きしめん 神宮店","latlng":[35.127,136.909]},{"name":"白鳥庭園","latlng":[35.126,136.896]},{"name":"榮商圈 / 綠洲21 / 馬喰一代","latlng":[35.17,136.91]},{"name":"今池(住宿)","latlng":[35.165,136.937]}];var ll=s.map(function(x){return x.latlng;});L.polyline(ll,{color:'#5B7FA8',weight:3,opacity:0.85}).addTo(m);s.forEach(function(x,i){var c=i===0?'#F5A623':(i===s.length-1?'#E05C5C':'#5B7FA8');L.marker(x.latlng,{icon:L.divIcon({html:'<div style="background:'+c+';width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',iconSize:[14,14],iconAnchor:[7,7],className:''})}).addTo(m).bindTooltip(x.name,{permanent:true,direction:'top',offset:[0,-8],className:'map-tip'});});window._maps=window._maps||{};window._maps['day5']=window._maps['day5']||{};window._maps['day5'].map=m;var b=L.polyline(ll).getBounds().pad(0.25);window._maps['day5'].bounds=b;setTimeout(function(){m.invalidateSize();m.fitBounds(b);},100);};</script>
+<div class="timeline">
+    <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-dot"></div><div class="tl-text"><strong>住宿出發 → 熱田神宮</strong><small>搭地鐵前往，約 25–30 分鐘；早上先把戶外行程走起來</small></div></div>
+    <div class="tl-item"><div class="tl-time">上午</div><div class="tl-dot"></div><div class="tl-text"><strong>熱田神宮散步參拜</strong><small>千年古社，森林芬多精散步；保留小孩與長輩慢慢走的時間</small></div></div>
+    <div class="tl-item"><div class="tl-time">午餐</div><div class="tl-dot"></div><div class="tl-text"><strong>宮きしめん 神宮店</strong><small>在熱田神宮境內吃名古屋扁平麵，少一次移動最穩</small></div></div>
+    <div class="tl-item"><div class="tl-time">午餐後</div><div class="tl-dot"></div><div class="tl-text"><strong>熱田神宮 → 白鳥庭園</strong><small>散步前往，約 15–25 分鐘；視天氣與小孩狀況調整速度</small></div></div>
+    <div class="tl-item"><div class="tl-time">下午</div><div class="tl-dot"></div><div class="tl-text"><strong>白鳥庭園散步</strong><small>6月紫陽花盛開，適合家庭合照；雨後地面注意濕滑</small></div></div>
+    <div class="tl-item"><div class="tl-time">散步後</div><div class="tl-dot"></div><div class="tl-text"><strong>白鳥庭園 → 榮商圈</strong><small>搭地鐵前往，約 20–25 分鐘；可逛綠洲21，先到榮附近休息、逛街、等晚餐</small></div></div>
+    <div class="tl-item"><div class="tl-time">18:00</div><div class="tl-dot"></div><div class="tl-text"><strong>【大餐②】馬喰一代 名古屋栄店慶生晚餐</strong><small>18:00 入店／20:00 退店，8 人個室；訂位編號請查看私人紀錄</small></div></div>
+  </div>
+  <div class="sec-title">景點介紹</div>
+  <div class="card-list">
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-spot"><i data-lucide="sun"></i></div>
+        <div class="card-head-info"><h3>熱田神宮</h3><p>約 1-1.5 小時 · 森林散步</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/atsuta-jingu.jpg" alt="熱田神宮代表照片" loading="lazy">
+        <div class="card-desc">創建於西元113年，是全日本僅次於伊勢神宮的重要神社。供奉日本三大神器之一「天叢雲劍（草薙神劍）」——這把劍相傳是日本武尊（ヤマトタケル）征討東夷時，由神明賜予的神聖寶物。每年有超過650萬人參拜，是名古屋市民的精神象徵。境內古樹參天，有「名古屋的奧入瀨」之稱。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div>本宮參道：高聳的楠木林蔭道，夏天清涼如天然冷氣</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>信長塀</strong>：織田信長在桶狭間之戰前來此祈願，勝利後奉納的豪華土牆，全長 40m，是日本三大土牆之一</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>午餐主線：「宮きしめん 神宮店」在境內吃名古屋扁平麵，氣氛絕佳、移動負擔低</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>推車可全程使用，境內寬敞，小孩可以自由跑動</div></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>9:00 從住宿出發，上午先走熱田神宮，午餐直接在境內吃宮きしめん，再散步接白鳥庭園。</div>
+      </div>
+    </div>
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-spot"><i data-lucide="flower-2"></i></div>
+        <div class="card-head-info"><h3>白鳥庭園</h3><p>約 1-1.5 小時 · 紫陽花季絕景</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/shirotori-garden.jpg" alt="白鳥庭園代表照片" loading="lazy">
+        <div class="card-desc">名古屋市最大的迴遊式日本庭園，1992年開園，面積4.5公頃。以東海地區的自然地形——從山頂到大海——為藍圖設計，中央是寬廣的池塘，四周按地形分布山地、丘陵、平原景觀。6月是紫陽花（繡球花アジサイ）的盛開期，是全年最美的季節。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div>紫陽花花道：沿池邊步道走，兩旁紫陽花盛開，是最佳拍照路線</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>茶室「清羽亭」：可預約抹茶體驗（需另付費），大福可以喝抹茶牛奶</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>雨後的紫陽花花瓣帶著水珠，色彩更加鮮豔——梅雨季是反而是賞花好時機！</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>庭園平地居多，推車可使用大部分路線，地面雨後注意濕滑</div></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>下午光線較柔和，適合拍家庭合照。全家 8 人在紫陽花前合照是此行最值得留念的畫面之一。</div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-title">餐廳詳情</div>
+  <div class="card-list">
+    <div class="rest-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-rest"><i data-lucide="flame"></i></div>
+        <div class="card-head-info"><h3>馬喰一代（慶生晚餐）【大餐②】</h3><p>名古屋栄店 · 飛驒牛頂級燒肉</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/bakuroichidai.jpg" alt="馬喰一代代表照片" loading="lazy">
+        <div class="price-badge"><i data-lucide="banknote"></i>預估每人 ¥8,000–15,000</div>
+        <div class="card-desc">來自飛驒高山的老字號燒肉店，專營 A4~A5 等級飛驒牛（日本知名三大和牛之一）。這次訂在榮商圈的 BINO栄 5F，白鳥庭園散步後搭地鐵過去，晚餐前還能在榮附近休息逛街；時間充裕的話可順路逛綠洲21。</div>
+        <div class="dish-list">
+          <div class="dish-item"><span>飛驒牛サーロイン（A5 肋眼牛肉）<span class="must-badge">主角</span></span><span class="dish-price">¥4,000+/份</span></div>
+          <div class="dish-item"><span>飛驒牛カルビ（帶骨牛小排）</span><span class="dish-price">¥2,500+/份</span></div>
+          <div class="dish-item"><span>飛驒牛タン（牛舌）</span><span class="dish-price">¥1,800+/份</span></div>
+          <div class="dish-item"><span>コース料理（含前菜+主食+甜點）<span class="must-badge">包廂推薦</span></span><span class="dish-price">¥10,000–15,000</span></div>
+          <div class="dish-item"><span>お子様プレート（兒童盤）</span><span class="dish-price">¥1,500–2,000</span></div>
+        </div>
+        <div class="warn-row"><i data-lucide="alert-triangle"></i>已訂 8 人個室，18:00 入店、20:00 退店；到店前從私人紀錄確認訂位編號。</div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>目前コース指定なし，可依現場菜單單點或到店後詢問適合 8 人慶生的飛驒牛組合。</div>
+        <div style="margin-top:12px;background:#fff;border-radius:10px;padding:12px 14px;border:1px solid #E8E4F4;font-size:.82rem;line-height:1.8;color:#444">
+  <div style="font-weight:700;color:#6B5FA0;margin-bottom:6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase">🎫 訂位確認</div>
+  <div>📋 預約編號：<strong>請查看私人紀錄</strong></div>
+  <div>🏮 店名：<strong>飛騨牛一頭家 馬喰一代 名古屋 栄</strong></div>
+  <div>📅 日期時間：<strong>2026/06/17　18:00 入店 ／ 20:00 退店</strong></div>
+  <div>👥 人數／席種：<strong>8 名様・個室</strong></div>
+  <div>🍽️ コース：<strong>指定なし</strong></div>
+  <div>📍 地址：愛知県名古屋市中区錦3丁目24-17 BINO栄 5F</div>
+  <div>📞 <a href="tel:052-963-4129" style="color:#6B5FA0">052-963-4129</a></div>
+  <div>🌐 <a href="https://bakuroichidai.jp/shop/nagoyasakae/" target="_blank" style="color:#6B5FA0">官方網站</a></div>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 6 -->
+
+<div class="page" id="page-day6">
+<div style="margin:0 16px 12px;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(107,95,160,.10);border:1px solid #E0DCF0;position:relative;z-index:0">
+<div style="background:#F0EDF8;padding:8px 14px 6px;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#5B7FA8">📍 今日移動路線</div>
+<div id="map-day6" style="height:220px;width:100%"></div>
+</div>
+<script>window._mapInits=window._mapInits||{};window._mapInits['day6']=function(){if(!window.L||window._mapInited&&window._mapInited['day6'])return;window._mapInited=window._mapInited||{};window._mapInited['day6']=true;var m=L.map('map-day6',{zoomControl:true,scrollWheelZoom:false});L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB © OSM',maxZoom:18}).addTo(m);var s=[{name:'今池(住宿)',latlng:[35.165,136.937]},{name:'豐田産業技術紀念館',latlng:[35.179,136.881]},{name:'Solo Pizza 大須',latlng:[35.158,136.901]},{name:'大須觀音',latlng:[35.159,136.899]},{name:'鳥ぶら 名驛4丁目',latlng:[35.169,136.887]},{name:'今池(住宿)',latlng:[35.165,136.937]}];var ll=s.map(function(x){return x.latlng;});L.polyline(ll,{color:'#5B7FA8',weight:3,opacity:0.85}).addTo(m);s.forEach(function(x,i){var c=i===0?'#F5A623':(i===s.length-1?'#E05C5C':'#5B7FA8');L.marker(x.latlng,{icon:L.divIcon({html:'<div style="background:'+c+';width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',iconSize:[14,14],iconAnchor:[7,7],className:''})}).addTo(m).bindTooltip(x.name,{permanent:true,direction:'top',offset:[0,-8],className:'map-tip'});});window._maps=window._maps||{};window._maps['day6']=window._maps['day6']||{};window._maps['day6'].map=m;var b=L.polyline(ll).getBounds().pad(0.25);window._maps['day6'].bounds=b;setTimeout(function(){m.invalidateSize();m.fitBounds(b);},100);};</script>
+<div class="timeline">
+    <div class="tl-item"><div class="tl-time">9:00</div><div class="tl-dot"></div><div class="tl-text"><strong>住宿出發 → 豐田產業技術紀念館</strong><small>搭地鐵前往，早點入館避開午後人潮</small></div></div>
+    <div class="tl-item"><div class="tl-time">上午</div><div class="tl-dot"></div><div class="tl-text"><strong>豐田產業技術紀念館</strong><small>互動設施多，大福超愛；室內行程，雨天也穩</small></div></div>
+    <div class="tl-item"><div class="tl-time">移動</div><div class="tl-dot"></div><div class="tl-text"><strong>豐田館 → 大須商店街</strong><small>搭計程車前往，少轉乘、省體力</small></div></div>
+    <div class="tl-item"><div class="tl-time">午餐</div><div class="tl-dot"></div><div class="tl-text"><strong>Solo Pizza Napoletana 大須</strong><small><a href="https://maps.app.goo.gl/ENxRQtL2mh1NRZJMA?g_st=il" target="_blank" rel="noopener">Google Maps</a>。大須商店街午餐，吃飽再慢慢逛</small></div></div>
+    <div class="tl-item"><div class="tl-time">下午</div><div class="tl-dot"></div><div class="tl-text"><strong>大須商店街 + 大須觀音寺參拜</strong><small>午餐後順路參拜，再採買藥妝與伴手禮</small></div></div>
+    <div class="tl-item"><div class="tl-time">晚餐</div><div class="tl-dot"></div><div class="tl-text"><strong>搭計程車到鳥ぶら 名驛4丁目店</strong><small><a href="https://maps.app.goo.gl/QBrFpw8eeGdyxks99" target="_blank" rel="noopener">Google Maps</a>。名古屋站周邊晚餐，收尾輕鬆一點</small></div></div>
+    <div class="tl-item"><div class="tl-time">晚餐後</div><div class="tl-dot"></div><div class="tl-text"><strong>散步回民宿，準備收拾行李</strong><small>隔天一早包車，行李和伴手禮先整理好</small></div></div>
+  </div>
+  <div class="sec-title">景點介紹</div>
+  <div class="card-list">
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-spot"><i data-lucide="cog"></i></div>
+        <div class="card-head-info"><h3>豐田產業技術紀念館</h3><p>約 2 小時 · 大小朋友都驚嘆</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/toyota-museum.jpg" alt="豐田產業技術紀念館代表照片" loading="lazy">
+        <div class="card-desc">建在豐田集團創始人豐田佐吉的舊紡織工廠廠房內，1994年開幕。廠房本身（紅磚建築）是登錄有形文化財。展覽分為「纖維機械館」和「自動車館」兩大區，完整呈現豐田從棉紡機械到汽車工業的百年演進。「豐田」這個名字，本來是做紡織機的！</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>纖維機械館</strong>：展場內有真實運轉的巨型紡織機（定時展示），看機器實際運作非常震撼</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>自動車館</strong>：1920年代老爺車、50年代的皇冠、到現代引擎實體剖面，可看到汽油引擎實際點火過程</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>機器人演示：有自動化機械臂展示，大孩子必看</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>大福看點：巨型機器轟隆聲、汽車模型、可按按鈕的互動展示</div></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>館內有寬廣的咖啡廳可休息，推車可全程使用，非常適合帶小孩來。室內全冷氣，即使外面下雨也很舒適。</div>
+      </div>
+    </div>
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-shop"><i data-lucide="store"></i></div>
+        <div class="card-head-info"><h3>大須商店街</h3><p>Solo Pizza · 大須觀音 · 藥妝伴手禮</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/osu-shopping.jpg" alt="大須商店街代表照片" loading="lazy">
+        <div class="card-desc">起源於400年前，是名古屋最古老的商業區，原為大須觀音寺前的門前町。現已演變成集電器、古著、藥妝、美食、次文化於一身的多元商店街，綿延約 1.7 公里，超過 1,200 間店舖。被稱為「名古屋的秋葉原」，但比秋葉原更有生活感。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>杉藥局（Sugi Drug）</strong>：空間寬敞、推車好進出，是採購藥妝的首選</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>坂角總本舖</strong>：名古屋老字號蝦餅，最經典的伴手禮</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>Solo Pizza Napoletana 大須</strong>：午餐主線，吃完再開始下午行程</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>大須觀音（寶生院）</strong>：午餐後參拜，感受400年歷史的老廟氛圍</div></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>下午 2-4 點最熱鬧。行李箱容量有限，先列好清單再衝，避免超重！</div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-title">採購清單</div>
+  <div class="shop-card">
+    <div class="shop-head"><i data-lucide="pill"></i>藥妝必買清單</div>
+    <div class="shop-item-row"><span>合利他命（強效維他命 B+疲勞回復）<span class="shop-tag">必買</span></span><span class="shop-p">¥2,000–4,000</span></div>
+    <div class="shop-item-row"><span>池田模範堂 麵包超人止癢貼<span class="shop-tag">兒童必買</span></span><span class="shop-p">¥800</span></div>
+    <div class="shop-item-row"><span>大和穴位貼片（肩頸舒緩）</span><span class="shop-p">¥1,500</span></div>
+    <div class="shop-item-row"><span>資生堂 ANESSA 防曬（蜂蜜瓶）</span><span class="shop-p">¥2,500</span></div>
+    <div class="shop-item-row"><span>樂敦 肌研極潤玻尿酸化妝水</span><span class="shop-p">¥1,200</span></div>
+    <div class="shop-item-row"><span>龍角散潤喉糖（水蜜桃/薄荷）</span><span class="shop-p">¥400</span></div>
+  </div>
+  <div class="shop-card">
+    <div class="shop-head"><i data-lucide="gift"></i>伴手禮推薦</div>
+    <div class="shop-item-row"><span>坂角總本舖 蝦餅禮盒<span class="shop-tag">名古屋代表</span></span><span class="shop-p">¥1,500–3,000</span></div>
+    <div class="shop-item-row"><span>茅乃舍 高湯包（鰹魚/昆布）<span class="shop-tag">料理首選</span></span><span class="shop-p">¥1,200/盒</span></div>
+    <div class="shop-item-row"><span>兩口屋是清 ういろう（外郎糕）</span><span class="shop-p">¥600</span></div>
+    <div class="shop-item-row"><span>名古屋コーチン 雞肉加工品</span><span class="shop-p">¥800–2,000</span></div>
+  </div>
+  <div class="sec-title">餐廳詳情</div>
+  <div class="card-list">
+    <div class="rest-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-rest"><i data-lucide="pizza"></i></div>
+        <div class="card-head-info"><h3>Solo Pizza Napoletana（午餐）</h3><p>大須商店街 · 拿坡里披薩</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/solo-pizza.jpg" alt="Solo Pizza Napoletana代表照片" loading="lazy">
+        <div class="price-badge"><i data-lucide="banknote"></i>預估每人 ¥1,000–2,000</div>
+        <div class="card-desc">大須商店街內的拿坡里披薩店，適合豐田館結束後搭計程車過來快速補能。午餐吃飽後就能直接接大須觀音寺參拜與商店街採買，動線漂亮。</div>
+        <div class="dish-list">
+          <div class="dish-item"><span>マルゲリータ（Margherita）<span class="must-badge">主線</span></span><span class="dish-price">視現場菜單</span></div>
+          <div class="dish-item"><span>拿坡里披薩、義式小點</span><span class="dish-price">視現場菜單</span></div>
+          <div class="dish-item"><span>兒童可分食披薩</span><span class="dish-price">彈性加點</span></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i><a href="https://maps.app.goo.gl/ENxRQtL2mh1NRZJMA?g_st=il" target="_blank" rel="noopener">Google Maps</a>。豐田館過來建議直接搭計程車，省掉帶小孩轉乘的疲勞。</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-rest"><i data-lucide="utensils"></i></div>
+        <div class="card-head-info"><h3>鳥ぶら 名驛4丁目店（晚餐）</h3><p>名古屋站周邊 · 晚餐後散步回民宿</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/toribura.jpg" alt="鳥ぶら 名驛4丁目店代表照片" loading="lazy">
+        <div class="price-badge"><i data-lucide="banknote"></i>預估每人 ¥2,000–3,500</div>
+        <div class="card-desc">晚餐改到名古屋站附近的鳥ぶら 名驛4丁目店。大須採買結束後搭計程車過去，吃完可散步回民宿，晚上主軸是把行李、伴手禮和隔天包車出發用品整理好。</div>
+        <div class="dish-list">
+          <div class="dish-item"><span>燒鳥串、炸物、居酒屋小菜<span class="must-badge">晚餐</span></span><span class="dish-price">視現場菜單</span></div>
+          <div class="dish-item"><span>親子可分食小菜</span><span class="dish-price">彈性加點</span></div>
+          <div class="dish-item"><span>大人啤酒收尾</span><span class="dish-price">視現場菜單</span></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i><a href="https://maps.app.goo.gl/QBrFpw8eeGdyxks99" target="_blank" rel="noopener">Google Maps</a>。隔天一早包車，晚餐不要拖太晚，回民宿先完成行李分裝。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 7 -->
+
+<div class="page" id="page-day7">
+<div style="margin:0 16px 12px;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(107,95,160,.10);border:1px solid #E0DCF0;position:relative;z-index:0">
+<div style="background:#F0EDF8;padding:8px 14px 6px;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#5B7FA8">📍 今日移動路線</div>
+<div id="map-day7" style="height:220px;width:100%"></div>
+</div>
+<script>window._mapInits=window._mapInits||{};window._mapInits['day7']=function(){if(!window.L||window._mapInited&&window._mapInited['day7'])return;window._mapInited=window._mapInited||{};window._mapInited['day7']=true;var m=L.map('map-day7',{zoomControl:true,scrollWheelZoom:false});L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB © OSM',maxZoom:18}).addTo(m);var s=[{"name": "民宿", "latlng": [35.165, 136.937]}, {"name": "麵包超人博物館", "latlng": [35.056, 136.865]}, {"name": "三井 Outlet 爵士之夢長島", "latlng": [35.0316, 136.7306]}, {"name": "中部國際機場", "latlng": [34.858, 136.812]}];var ll=s.map(function(x){return x.latlng;});L.polyline(ll,{color:'#5B7FA8',weight:3,opacity:0.85}).addTo(m);s.forEach(function(x,i){var c=i===0?'#F5A623':(i===s.length-1?'#E05C5C':'#5B7FA8');L.marker(x.latlng,{icon:L.divIcon({html:'<div style="background:'+c+';width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',iconSize:[14,14],iconAnchor:[7,7],className:''})}).addTo(m).bindTooltip(x.name,{permanent:true,direction:'top',offset:[0,-8],className:'map-tip'});});window._maps=window._maps||{};window._maps['day7']=window._maps['day7']||{};window._maps['day7'].map=m;var b=L.polyline(ll).getBounds().pad(0.25);window._maps['day7'].bounds=b;setTimeout(function(){m.invalidateSize();m.fitBounds(b);},100);};</script>
+<div class="sec-title">✈ 回程班機</div>
+<div style="margin:0 16px 16px;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(107,95,160,.10);border:1px solid var(--border)">
+  <div style="background:linear-gradient(135deg,var(--castle) 0%,var(--ajisai-deep) 100%);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;color:#fff">
+    <div style="font-size:1rem;font-weight:900;letter-spacing:.08em">JX839</div>
+    <div style="font-size:.72rem;opacity:.85">STARLUX AIRLINES 星宇航空</div>
+  </div>
+  <div style="background:#fff;padding:14px 16px;display:flex;align-items:center;gap:8px">
+    <div style="text-align:center;min-width:64px">
+      <div style="font-size:1.35rem;font-weight:900;color:var(--castle)">19:55</div>
+      <div style="font-size:.82rem;font-weight:800">NGO</div>
+      <div style="font-size:.7rem;color:var(--text-sub)">中部 T1</div>
+    </div>
+    <div style="flex:1;text-align:center">
+      <div style="font-size:.68rem;color:var(--text-light);margin-bottom:3px">3h 05m</div>
+      <div style="border-top:2px dashed var(--border);position:relative"><span style="position:absolute;right:0;top:-9px;font-size:.9rem">✈</span></div>
+      <div style="font-size:.65rem;margin-top:4px;color:var(--text-light)">2026年6月19日</div>
+    </div>
+    <div style="text-align:center;min-width:64px">
+      <div style="font-size:1.35rem;font-weight:900;color:var(--castle)">22:00</div>
+      <div style="font-size:.82rem;font-weight:800">TPE</div>
+      <div style="font-size:.7rem;color:var(--text-sub)">桃園 T1</div>
+    </div>
+  </div>
+  <div class="budget-table" style="border-top:1px solid var(--border);border-radius:0">
+    <div class="bt-row"><span>艙等</span><span class="price">V</span></div>
+    <div class="bt-row"><span>行李額度</span><span class="price">1PC</span></div>
+    <div class="bt-row"><span>Fare basis</span><span class="price">VLTNJTW/WEB</span></div>
+  </div>
+</div>
+<div class="timeline">
+    <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-dot"></div><div class="tl-text"><strong>包車到民宿接送</strong><small>行李全上車，從民宿出發前往麵包超人兒童博物館</small></div></div>
+    <div class="tl-item"><div class="tl-time">09:00–09:40</div><div class="tl-dot"></div><div class="tl-text"><strong>民宿 → 麵包超人兒童博物館</strong><small>包車車程約 40 分鐘</small></div></div>
+    <div class="tl-item"><div class="tl-time">上午</div><div class="tl-dot"></div><div class="tl-text"><strong>名古屋麵包超人兒童博物館遊玩</strong><small>先玩館內設施、果醬叔叔麵包店與角色周邊</small></div></div>
+    <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-dot"></div><div class="tl-text"><strong>中央廣場大舞台表演</strong><small>約 15–20 分鐘，大福摳摳拿必看！提早佔位</small></div></div>
+    <div class="tl-item"><div class="tl-time">表演結束後</div><div class="tl-dot"></div><div class="tl-text"><strong>館內午餐</strong><small>吃完再收尾採買，準備搭包車移動</small></div></div>
+    <div class="tl-item"><div class="tl-time">午餐後</div><div class="tl-dot"></div><div class="tl-text"><strong>包車前往三井 Outlet 爵士之夢長島</strong><small>最後採購時段，先確認 16:00–16:30 的集合上車點</small></div></div>
+    <div class="tl-item"><div class="tl-time">下午</div><div class="tl-dot"></div><div class="tl-text"><strong>三井 Outlet 爵士之夢長島最後採購</strong><small>大人掃貨，小孩可視體力休息或簡單逛</small></div></div>
+    <div class="tl-item"><div class="tl-time">16:00–16:30</div><div class="tl-dot"></div><div class="tl-text"><strong>包車直達中部國際空港 T1</strong><small>準備 JX839 辦理登機，建議 18:00 前完成報到</small></div></div>
+    <div class="tl-item"><div class="tl-time">19:55</div><div class="tl-dot"></div><div class="tl-text"><strong>JX839 起飛，返台！帶著滿滿回憶</strong><small>抵達桃園 T1 約 22:00</small></div></div>
+  </div>
+  <div class="sec-title">景點介紹</div>
+  <div class="card-list">
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-spot"><i data-lucide="smile"></i></div>
+        <div class="card-head-info"><h3>名古屋麵包超人兒童博物館</h3><p>約 2-3 小時 · 幼兒天堂</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/anpanman-museum.jpg" alt="名古屋麵包超人兒童博物館代表照片" loading="lazy">
+        <div class="card-desc">以漫畫家やなせたかし（矢崎良博）創作的麵包超人世界為主題。原著漫畫1973年連載，麵包超人以「用自己的臉（麵包）餵飽飢餓的人」為理念，是日本最受學前兒童喜愛的角色之一。博物館完整重現了麵包超人城、果醬叔叔麵包店等場景，是 0-6 歲孩子的夢幻天地。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>中央廣場大舞台（12:00）</strong>：麵包超人、細菌人、咖哩麵包超人等角色全員出現，帶大福一起跳舞互動，是全場最高潮！</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>果醬叔叔麵包店</strong>：一進門先排隊！麵包超人（紅豆）、細菌人（巧克力）造型麵包，約 ¥500/個，一定賣完要早買</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div><strong>奶油姊姊手作屋</strong>：現場刺繡「大福」「摳摳拿」姓名吊飾，約 ¥1,800/個，獨一無二的旅行紀念品</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>室內遊樂設施：滑梯、攀爬區，完全適合幼兒年齡</div></div>
+        </div>
+        <div class="warn-row"><i data-lucide="alert-triangle"></i>入場券需提前購買，提前確認奶油姊姊手作屋當天是否有名額（非常搶手）。</div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>幼教視角：這個博物館的設計高度貼合學前兒童發展需求——視覺刺激強（亮色）、互動豐富、安全圍欄齊全。摳摳拿可能對表演音量敏感，準備小耳機備用。</div>
+      </div>
+    </div>
+    <div class="spot-card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-icon ci-shop"><i data-lucide="tag"></i></div>
+        <div class="card-head-info"><h3>三井 Outlet 爵士之夢長島</h3><p>最後採購 · 大人掃貨</p></div>
+        <span class="card-toggle"><i data-lucide="chevron-down"></i></span>
+      </div>
+      <div class="card-body">
+        <img class="spot-photo" src="assets/img/jazz-dream.jpg" alt="三井 Outlet 爵士之夢長島代表照片" loading="lazy">
+        <div class="card-desc">位於三重縣桑名市長島，與ナガシマスパーランド遊樂園相連，是東海地區規模最大的 Outlet 商場。涵蓋超過 240 間國際品牌，包含 Coach、Gucci、Burberry、Nike、Uniqlo 等，全年折扣吸引大量購物客。</div>
+        <div class="card-highlights">
+          <div class="hl-item"><div class="hl-dot"></div><div>Coach、Kate Spade、Michael Kors 等手袋品牌齊全</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>Nike、Adidas、New Balance 鞋類選擇多、折扣深</div></div>
+          <div class="hl-item"><div class="hl-dot"></div><div>Miki House、Gap Kids、Polo Ralph Lauren 等童裝</div></div>
+        </div>
+        <div class="tip-row"><i data-lucide="lightbulb"></i>行李箱空間要留好！提前列好採購清單，最後採購要有效率。與包車確認好 16:00–16:30 集合上車點（建議指定入口名稱）。</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="sec-title">麵包超人館預算（8人）</div>
+  <div class="budget-table">
+    <div class="bt-row"><span>成人 + 兒童入場券（8人）</span><span class="price">¥20,000–24,000</span></div>
+    <div class="bt-row"><span>造型麵包（果醬叔叔麵包店）</span><span class="price">¥1,000–2,000</span></div>
+    <div class="bt-row"><span>姓名刺繡吊飾 ×2</span><span class="price">¥3,600</span></div>
+    <div class="bt-row"><span>角色爆米花桶</span><span class="price">¥2,500</span></div>
+    <div class="bt-row"><span>洗澡噴水玩具（生日禮）</span><span class="price">¥1,500</span></div>
+    <div class="bt-row"><span>造型容器便當（可帶回）</span><span class="price">¥1,300</span></div>
+    <div class="bt-row"><span>餐飲（館內午餐）</span><span class="price">¥5,000–8,000</span></div>
+    <div class="bt-row"><span>建議總預算（8人）</span><span class="price">¥40,000</span></div>
+  </div>
+</div>
+
+<!-- TIPS PAGE -->
+<div class="page" id="page-tips">
+  <div class="day-hero green">
+    <div class="dh-label"><i data-lucide="notebook-tabs"></i>行前筆記</div>
+    <div class="dh-title">預約清單 &amp; 旅途筆記</div>
+    <div class="dh-date">出發前與旅途中快速查閱</div>
+    <div class="dh-gold"></div>
+  </div>
+  <div class="quick-jump" aria-label="筆記快捷導覽">
+    <a href="#tips-final-check"><i data-lucide="plane-takeoff"></i>出發確認</a>
+    <a href="#tips-daily"><i data-lucide="calendar-check"></i>每日票券</a>
+    <a href="#tips-onsite"><i data-lucide="shopping-bag"></i>現場須知</a>
+    <a href="#tips-return"><i data-lucide="plane-landing"></i>返台注意</a>
+  </div>
+  <div class="sec-title section-anchor" id="tips-final-check">1. 🛫 出發前最後確認（待辦 / 儲值）</div>
+  <div class="status-check-list">
+    <div class="packing-message" id="prepMessage"></div>
+    <label class="check-item status-check-item" data-status-order="1"><input type="checkbox" data-packing-id="prep-esim"><span class="check-item-text"><strong>買 eSIM</strong><span>出發前購買並完成安裝，確認抵達日本後的啟用方式。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="2"><input type="checkbox" data-packing-id="prep-wallet"><span class="check-item-text"><strong>Apple 錢包儲值</strong><span>確認交通卡或支付方式可用，並完成足夠餘額儲值。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="3"><input type="checkbox" data-packing-id="prep-exchange"><span class="check-item-text"><strong>換匯</strong><span>確認日幣現金或可用提款方式，避免抵達後臨時找 ATM。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="4"><input type="checkbox" data-packing-id="prep-medicine"><span class="check-item-text"><strong>幼兒常備藥</strong><span>準備耳溫槍、退燒藥、過敏藥；詳見雙吉行李清單。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="6"><input type="checkbox" data-packing-id="prep-card"><span class="check-item-text"><strong>提款卡與信用卡</strong><span>海外提款、信用卡海外刷卡已開通。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="7"><input type="checkbox" data-packing-id="prep-insurance"><span class="check-item-text"><strong>投保旅平險</strong><span>確認全員旅平險已完成投保。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="8"><input type="checkbox" data-packing-id="prep-checkin"><span class="check-item-text"><strong>網路報到與選位</strong><span>出發前完成航空公司網路報到及座位確認。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="9"><input type="checkbox" data-packing-id="prep-japan-entry-docs"><span class="check-item-text"><strong>日本入境文件</strong><span>簽署並確認所需的日本入境文件；於 LINE 相簿建立入境 QR Code 截圖，若資料有異動須重新申請。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="10"><input type="checkbox" data-packing-id="prep-family"><span class="check-item-text"><strong>通知同行家人</strong><span>行程資料與集合資訊已告知家人。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="11"><input type="checkbox" data-packing-id="prep-transfer"><span class="check-item-text"><strong>機場接送</strong><span>確認預約、乘車時間與司機聯絡方式。</span></span></label>
+  </div>
+  <div class="sec-title section-anchor" id="tips-daily">2. 📅 每日行程與票券備忘（依日期由先到後）</div>
+  <div class="status-check-list">
+    <label class="check-item status-check-item" data-status-order="1"><input type="checkbox" data-packing-id="ticket-arrival-transfer"><span class="check-item-text"><strong>6/13（六）抵達日｜9人座包車 確認（前半）</strong><span>接機（18:45 JX838 抵達中部 T1），確認司機聯絡方式。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="2"><input type="checkbox" data-packing-id="ticket-castle"><span class="check-item-text"><strong>6/14（日）Day 2｜名古屋城 本丸御殿 入場時段票</strong><span>上午現場購票即可，不需事先預約。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="3"><input type="checkbox" data-packing-id="ticket-legoland"><span class="check-item-text"><strong>6/15（一）Day 3｜LEGOLAND 入場票（8人）</strong><span>注意摳摳拿的身高限制，提前告訴大福哪些設施可玩。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="4"><input type="checkbox" data-packing-id="ticket-bakuro"><span class="check-item-text"><strong>6/17（三）Day 5｜馬喰一代訂位</strong><span>慶生晚餐，8 人包廂；訂位人資料請查看私人紀錄。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="5"><input type="checkbox" data-packing-id="ticket-anpanman"><span class="check-item-text"><strong>6/19（五）Day 7｜麵包超人兒童博物館入場票</strong><span>入場票與訂購人資料請查看私人紀錄。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="6"><input type="checkbox" data-packing-id="ticket-return-transfer"><span class="check-item-text"><strong>6/19（五）Day 7｜9人座包車 確認（後半）</strong><span>09:00 民宿接送，16:00–16:30 從 Outlet 前往中部機場。</span></span></label>
+  </div>
+  <div class="sec-title section-anchor" id="tips-onsite">3. 🛍️ 現場應變與購物須知（隨時查閱）</div>
+  <div class="sec-title section-anchor" id="tips-weather">梅雨應對與天氣預報</div>
+  <div class="info-box info">
+    <h4><i data-lucide="cloud-rain"></i>梅雨應對指南</h4>
+    6月名古屋平均降雨日約 12-14 天，出門前建議查天氣。準備可攜式晴雨兩用傘（全家人都要有）。室外景點（熱田神宮、白鳥庭園、名古屋城）下小雨可照常進行，下大雨可考慮縮短時間。LEGOLAND、名古屋科學館、豐田館、麵包超人館均為室內為主，雨天不影響。紫陽花在雨中反而更美——帶上相機，雨天是白鳥庭園的最佳拍攝時機！
+  </div>
+  <div class="sec-title">6/13–6/19 天氣預報</div>
+  <div class="budget-table weather-table">
+    <div class="bt-row"><span class="weather-date">6/13（六）</span><span class="weather-detail"><span class="weather-main"><span class="weather-icon"><img src="https://asset.japan.travel/image/upload/v1617084760/static/svg/weather/02_partly-cloudy.svg" alt="晴時多雲"></span><strong>晴時多雲，18–30°C</strong></span><span class="weather-meta">降雨機率 20%</span></span></div>
+    <div class="bt-row"><span class="weather-date">6/14（日）</span><span class="weather-detail"><span class="weather-main"><span class="weather-icon"><img src="https://asset.japan.travel/image/upload/v1617084766/static/svg/weather/21_cloudy.svg" alt="陰天"></span><strong>陰天，20–28°C</strong></span><span class="weather-meta">降雨機率 30%</span></span></div>
+    <div class="bt-row"><span class="weather-date">6/15（一）</span><span class="weather-detail"><span class="weather-main"><span class="weather-icon"><img src="https://asset.japan.travel/image/upload/v1617084772/static/svg/weather/24_cloudy-frequent-scattered-showers.svg" alt="多雲偶陣雨"></span><strong>多雲偶陣雨，19–25°C</strong></span><span class="weather-meta">降雨機率 70%</span></span></div>
+    <div class="bt-row"><span class="weather-date">6/16（二）</span><span class="weather-detail"><span class="weather-main"><span class="weather-icon"><img src="https://asset.japan.travel/image/upload/v1617084766/static/svg/weather/01_clear.svg" alt="晴天"></span><strong>晴天，19–29°C</strong></span><span class="weather-meta">降雨機率 20%</span></span></div>
+    <div class="bt-row"><span class="weather-date">6/17（三）</span><span class="weather-detail"><span class="weather-main"><span class="weather-icon"><img src="https://asset.japan.travel/image/upload/v1617084766/static/svg/weather/01_clear.svg" alt="晴天"></span><strong>晴天，20–30°C</strong></span><span class="weather-meta">降雨機率 40%</span></span></div>
+    <div class="bt-row"><span class="weather-date">6/18（四）</span><span class="weather-detail"><span class="weather-main"><span class="weather-icon"><img src="https://asset.japan.travel/image/upload/v1617084772/static/svg/weather/24_cloudy-frequent-scattered-showers.svg" alt="雨天，偶陣停"></span><strong>雨天，偶陣停，21–29°C</strong></span><span class="weather-meta">降雨機率 90%</span></span></div>
+    <div class="bt-row"><span class="weather-date">6/19（五）</span><span class="weather-detail"><span class="weather-main"><span class="weather-icon"><img src="https://asset.japan.travel/image/upload/v1617084772/static/svg/weather/24_cloudy-frequent-scattered-showers.svg" alt="雨天，偶陣停"></span><strong>雨天，偶陣停，21–26°C</strong></span><span class="weather-meta">降雨機率 90%</span></span></div>
+  </div>
+  <div class="weather-source">資料來源：<a href="https://www.japan.travel/tw/weather/tokai/nagoya/" target="_blank" rel="noopener">Japan Travel 名古屋天氣</a>，更新於 2026/6/11 12:51（日本時間）。長天期預報仍可能變動，建議每天出門前再確認。</div>
+  <div class="info-box warn">
+    <h4><i data-lucide="umbrella"></i>現場判斷</h4>
+    6/13 預估高溫 30°C，抵達後仍要注意悶熱與補水。6/15 降雨機率 70%，晴雨兩用傘建議隨身。6/18–6/19 降雨機率均為 90%；推車雨罩、替換衣物與室內備案要先準備，長島戶外行程請在前一晚再次確認。
+  </div>
+  <div class="sec-title section-anchor" id="tips-tax">退稅須知</div>
+  <div class="info-box note-card">
+    <h4><i data-lucide="receipt-text"></i>購物退稅快速查閱</h4>
+    <ul>
+      <li><strong>消耗品（食品 / 藥妝）：</strong>5,000 ~ 500,000 日圓，須封裝且不可在日本境內拆封。</li>
+      <li><strong>一般品（衣物 / 電器）：</strong>5,000 日圓以上，可拆封使用。</li>
+      <li><strong>退稅門檻：</strong>同日、同一商店累計消費滿 5,000 日圓（未稅）。</li>
+    </ul>
+  </div>
+  <div class="sec-title section-anchor" id="tips-pocket">行前便攜指南</div>
+  <div class="info-box note-card">
+    <h4><i data-lucide="briefcase-business"></i>出發前快速確認</h4>
+    <ul>
+      <li><strong>電壓規格：</strong>100V，插頭雙平頭與台灣直接通用。</li>
+      <li><strong>行李規定：</strong>托運行李每人限額 23 KG，隨身行李 7 KG。</li>
+      <li><strong>上網漫遊：</strong>請在前一晚或機場啟用 eSIM，或確認 SIM 卡數據漫遊已開啟。</li>
+      <li><strong>日幣現金：</strong>建議自備 3萬 ~ 5萬日圓現金，部分山區 / 熊本溫泉飯店不收信用卡。</li>
+    </ul>
+  </div>
+  <div class="sec-title section-anchor" id="tips-return">4. 🛬 返台日注意事項（最後一天專用）</div>
+  <div class="status-check-list">
+    <label class="check-item status-check-item" data-status-order="1"><input type="checkbox" data-packing-id="return-luggage"><span class="check-item-text"><strong>09:00 包車接送前確認行李全數上車</strong><span>Day 7 早上離開民宿時行李全部帶走，不需再回民宿。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="2"><input type="checkbox" data-packing-id="return-tax-free"><span class="check-item-text"><strong>免稅退稅（消費稅免稅）</strong><span>最後採購時確認是否已辦理退稅（TAX FREE）。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="3"><input type="checkbox" data-packing-id="return-outlet-meet"><span class="check-item-text"><strong>16:00–16:30 Outlet 集合上車</strong><span>準時搭包車前往中部國際空港。</span></span></label>
+    <label class="check-item status-check-item" data-status-order="4"><input type="checkbox" data-packing-id="return-liquids"><span class="check-item-text"><strong>確認液體物品規定</strong><span>超過 100 ml 的液體需放託運行李，勿放手提。</span></span></label>
+  </div>
+		</div>
+
+<!-- SHOPPING PAGE -->
+<div class="page" id="page-shopping">
+  <div class="day-hero purple">
+    <div class="dh-label"><i data-lucide="shopping-bag"></i>購物清單</div>
+    <div class="dh-title">名古屋採買筆記</div>
+    <div class="dh-date">藥妝、伴手禮、衣服單品、百元雜貨與代購品項</div>
+    <div class="dh-gold"></div>
+  </div>
+  <div class="quick-jump" aria-label="購物快捷導覽">
+    <a href="#shopping-drugstore"><i data-lucide="pill"></i>藥妝</a>
+    <a href="#shopping-food"><i data-lucide="gift"></i>食品</a>
+    <a href="#shopping-food"><i data-lucide="gift"></i>伴手禮</a>
+    <a href="#shopping-clothing"><i data-lucide="shirt"></i>衣服單品</a>
+    <a href="#shopping-goods"><i data-lucide="store"></i>雜貨</a>
+    <a href="#shopping-places"><i data-lucide="map-pin"></i>地點</a>
+  </div>
+  <div class="sec-title section-anchor" id="shopping-drugstore">藥妝必買</div>
+  <div class="shop-card">
+    <div class="shop-head"><i data-lucide="pill"></i>藥妝 / 保健</div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/periodontal-toothpaste.jpg" alt="Clean Dental 牙周病牙膏" data-name="Clean Dental 牙周病牙膏" data-qty="總數 x4｜自購 x2、代購紅 x1、代購粉 x1" onclick="openImageModal(this)"><span>Clean Dental 牙周病牙膏 x4<span class="shop-tag">自購 x2</span><span class="shop-tag">代購紅 x1</span><span class="shop-tag">代購粉 x1</span></span></span><span class="shop-p">藥妝店</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/citeeth-white-toothpaste.jpg" alt="CITEETH White 美白牙膏" data-name="CITEETH White 美白牙膏" data-qty="數量未指定" onclick="openImageModal(this)"><span>CITEETH White 美白牙膏</span></span><span class="shop-p">藥妝店</span></div>
+    <div class="shop-item-row"><span>兒童牙線棒 x2</span><span class="shop-p">自購</span></div>
+    <div class="shop-item-row"><span>洗面乳</span><span class="shop-p">自購</span></div>
+    <div class="shop-item-row"><span>黑色眉筆 x2</span><span class="shop-p">自購</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/eve-three-shot-premium.jpg?v=20260610-1" alt="EVE THREE SHOT Premium" data-name="EVE THREE SHOT Premium" data-qty="x2" onclick="openImageModal(this)"><span>EVE THREE SHOT Premium x2</span></span><span class="shop-p">藥妝店</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/eve-quick-dx.jpg?v=20260610-3" alt="EVE QUICK DX" data-name="EVE QUICK DX" data-qty="x2" onclick="openImageModal(this)"><span>EVE QUICK DX x2</span></span><span class="shop-p">藥妝店</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/loxonin-ex-tape.jpg" alt="Loxonin EX 痠痛貼布" data-name="Loxonin EX 痠痛貼布" data-qty="x2 盒｜14 枚入" onclick="openImageModal(this)"><span>Loxonin EX 痠痛貼布 x2<span class="shop-tag">14 枚入</span></span></span><span class="shop-p">藥妝店</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/kao-megrhythm-lavender.jpg" alt="花王美舒律蒸氣眼罩 薰衣草香" data-name="花王美舒律蒸氣眼罩 薰衣草香" data-qty="x2 盒｜12 枚入" onclick="openImageModal(this)"><span>花王美舒律蒸氣眼罩 薰衣草香 x2<span class="shop-tag">12 枚入</span></span></span><span class="shop-p">藥妝店</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="https://i1.momoshop.com.tw/1692176889/goodsimg/0010/017/207/10017207_R1.webp" alt="小林製藥眼鏡擦拭紙" data-name="小林製藥眼鏡擦拭紙" data-qty="總數 x4 盒｜自購 x3、代購 x1" onclick="openImageModal(this)"><span>小林製藥眼鏡擦拭紙 x4 盒<span class="shop-tag">自購 x3</span><span class="shop-tag">代購 x1</span></span></span><span class="shop-p">藥妝店</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/dhc-vitamin-c.jpg" alt="DHC 維他命C" data-name="DHC 維他命C" data-qty="總數 x4｜自購 x2、代購 x2" onclick="openImageModal(this)"><span>DHC 維他命C x4<span class="shop-tag">自購 x2</span><span class="shop-tag">代購 x2</span></span></span><span class="shop-p">藥妝店</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/dhc-collagen.jpg" alt="DHC 膠原蛋白" data-name="DHC 膠原蛋白" data-qty="總數 x4｜自購 x2、代購 x2｜60日份" onclick="openImageModal(this)"><span>DHC 膠原蛋白 x4<span class="shop-tag">自購 x2</span><span class="shop-tag">代購 x2</span></span></span><span class="shop-p">藥妝店</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/dhc-zinc.jpg" alt="DHC 鋅" data-name="DHC 鋅" data-qty="總數 x4｜自購 x2、代購 x2｜60日份" onclick="openImageModal(this)"><span>DHC 鋅 x4<span class="shop-tag">自購 x2</span><span class="shop-tag">代購 x2</span></span></span><span class="shop-p">藥妝店</span></div>
+  </div>
+  <div class="sec-title section-anchor" id="shopping-food">食品伴手禮</div>
+  <div class="shop-card">
+    <div class="shop-head"><i data-lucide="gift"></i>食品 / 伴手禮</div>
+    <div class="shop-item-row"><span>えびせんべいの里：烏賊煎餅 x2</span><span class="shop-p">自購</span></div>
+    <div class="shop-item-row"><span>えびせんべいの里：綜合仙貝 x5</span><span class="shop-p">自購</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/sugar-butter-tree-matcha.jpg" alt="Sugar Butter Tree 抹茶口味" data-name="Sugar Butter Tree 抹茶口味" data-qty="名古屋地區限定｜盒裝伴手禮" onclick="openImageModal(this)"><span>Sugar Butter Tree 抹茶口味<span class="shop-tag">名古屋限定</span></span></span><span class="shop-p">伴手禮</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/akafuku-mochi.jpg" alt="伊勢赤福餅紅豆麻糬" data-name="伊勢赤福餅紅豆麻糬" data-qty="伊勢名物｜紅豆麻糬盒裝" onclick="openImageModal(this)"><span>伊勢赤福餅紅豆麻糬<span class="shop-tag">伊勢名物</span></span></span><span class="shop-p">伴手禮</span></div>
+    <div class="shop-item-row"><span class="shop-item-main"><img class="shop-thumb" src="assets/img/ogura-toast-cookie.jpg" alt="小倉吐司餅乾" data-name="小倉吐司餅乾" data-qty="名古屋小倉吐司風味｜盒裝伴手禮" onclick="openImageModal(this)"><span>小倉吐司餅乾<span class="shop-tag">名古屋名物</span></span></span><span class="shop-p">伴手禮</span></div>
+    <div class="shop-item-row"><span>茅乃舍：味噌湯包</span><span class="shop-p">自購</span></div>
+    <div class="shop-item-row"><span>茅乃舍：茶碗蒸包</span><span class="shop-p">自購</span></div>
+  </div>
+  <div class="sec-title section-anchor" id="shopping-clothing">衣服單品</div>
+  <div class="shop-card">
+    <div class="shop-head"><i data-lucide="shirt"></i>鞋服 / 單品</div>
+    <div class="shop-item-row"><span>HOKA 跑鞋<span class="shop-tag">自購</span></span><span class="shop-p"><a href="https://maps.app.goo.gl/GmdbZS5QiRi1NvmcA" target="_blank" rel="noopener">Alpen NAGOYA</a></span></div>
+  </div>
+  <div class="sec-title section-anchor" id="shopping-goods">生活雜貨</div>
+  <div class="shop-card">
+    <div class="shop-head"><i data-lucide="store"></i>百元店 / 無印</div>
+    <div class="shop-item-row"><span>Daiso：小朋友吸管</span><span class="shop-p">自購</span></div>
+    <div class="shop-item-row"><span>MUJI：美容面霜 大</span><span class="shop-p">代購</span></div>
+    <div class="shop-item-row"><span>MUJI：廣口收納包 黑</span><span class="shop-p">代購</span></div>
+  </div>
+  <div class="sec-title section-anchor" id="shopping-places">採買地點提醒</div>
+  <div class="info-box note-card">
+    <h4><i data-lucide="map-pin"></i>優先順序</h4>
+    <ul>
+      <li><strong>Alpen NAGOYA：</strong>HOKA 優先到這裡試穿選購。<a href="https://maps.app.goo.gl/GmdbZS5QiRi1NvmcA" target="_blank" rel="noopener">Google Maps</a></li>
+      <li><strong>大須商店街：</strong>藥妝、雜貨、退稅採買集中處理。</li>
+      <li><strong>AEON MALL Nagoya Noritake Garden：</strong>超市、阿卡將、生活用品與親子補給。</li>
+      <li><strong>三井 Outlet 爵士之夢長島：</strong>最後一天品牌服飾、鞋包與童裝補貨。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- LUGGAGE PAGE -->
+<div class="page" id="page-luggage">
+  <div class="day-hero purple">
+    <div class="dh-label"><i data-lucide="luggage"></i>家庭打包清單</div>
+    <div class="dh-title">名古屋行李 Checklist</div>
+    <div class="dh-date">8 人同行 · 兩寶用品 · 梅雨季裝備</div>
+    <div class="dh-gold"></div>
+  </div>
+  <div class="packing-toolbar">
+    <div class="packing-progress"><span id="packingProgress">載入中…</span><small id="packingSavedAt">尚未儲存</small></div>
+    <div class="packing-actions">
+      <button class="packing-btn" id="packingCancel" type="button" onclick="cancelPackingEdit()" hidden>取消</button>
+      <button class="packing-btn primary" id="packingEdit" type="button" onclick="startPackingEdit()">編輯</button>
+      <button class="packing-btn primary" id="packingSave" type="button" onclick="savePackingState()" hidden>儲存</button>
+    </div>
+  </div>
+  <nav class="packing-shortcuts" aria-label="行李分類快捷導覽">
+    <button class="packing-shortcut" type="button" onclick="goToPackingGroup('packing-carry-adult')"><span>媽包・重要物品</span><strong id="count-carry-adult">0 / 0</strong></button>
+    <button class="packing-shortcut" type="button" onclick="goToPackingGroup('packing-carry-kids')"><span>爸包・雙吉物品</span><strong id="count-carry-kids">0 / 0</strong></button>
+    <button class="packing-shortcut" type="button" onclick="goToPackingGroup('packing-case-adult')"><span>行李箱・爸媽</span><strong id="count-case-adult">0 / 0</strong></button>
+    <button class="packing-shortcut" type="button" onclick="goToPackingGroup('packing-case-kids')"><span>行李箱・雙吉</span><strong id="count-case-kids">0 / 0</strong></button>
+  </nav>
+  <div class="info-box warn">
+    <h4><i data-lucide="weight"></i>打包原則</h4>
+    行動電源、證件與貴重物品放隨身包；剪刀、超過 100 ml 的液體放行李箱。每人託運上限 23 kg、隨身上限 7 kg，出發時預留伴手禮空間。
+  </div>
+
+  <section class="packing-layer">
+    <div class="packing-layer-head"><i data-lucide="backpack"></i><div><strong>隨身包</strong><span>飛機上與落地後立即會用到</span></div></div>
+    <div class="packing-person" id="packing-carry-adult" data-packing-group="carry-adult">
+      <div class="packing-person-title"><i data-lucide="briefcase-business"></i>媽包（重要物品）</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="carry-adult-phone"><span>手機、eSIM</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="carry-adult-device-chargers"><span>手機充電器、平板充電器、手錶充電器</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="carry-adult-power-bank"><span>行動電源</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="carry-adult-docs"><span>4 人護照、身分證、健保卡</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="carry-adult-wallet"><span>錢包、日幣、信用卡</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="carry-adult-boarding"><span>登機證、住宿／交通／活動預約證明</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="carry-adult-health"><span>口罩、酒精噴霧、消毒濕紙巾</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="carry-adult-daily"><span>空水瓶、護手霜、潤唇膏</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="carry-adult-key"><span>家裡鑰匙、雨傘</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="carry-adult-airtag"><span>AirTag（發放阿公阿媽跟雙吉）</span></label>
+      </div>
+    </div>
+    <div class="packing-person" id="packing-carry-kids" data-packing-group="carry-kids">
+      <div class="packing-person-title"><i data-lucide="baby"></i>爸包（雙吉物品）</div>
+      <div class="packing-group-title">食・正餐</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-meal-cutlery"><span>叉匙筷</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-meal-bowl"><span>碗</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-meal-bib"><span>兜</span></label>
+      </div>
+      <div class="packing-group-title">食・點心</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-snack-gummy"><span>水果軟糖</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-snack-cookie"><span>家裡小餅乾</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-snack-water"><span>水壺</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-snack-pacifier"><span>隨身奶嘴</span></label>
+      </div>
+      <div class="packing-group-title">行</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-travel-stroller"><span>嬰兒推車（在車上）</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-travel-seat"><span>大童吊椅（在車上）</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-travel-bag"><span>小孩背包</span></label>
+      </div>
+      <div class="packing-group-title">住</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-stay-diaper-coconut-carry"><span>摳摳拿尿布 ×10 片</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-stay-cream"><span>屁屁膏</span></label>
+      </div>
+      <div class="packing-group-title">樂</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-fun-tablet"><span>平板</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-fun-toys"><span>小孩玩具</span></label>
+      </div>
+      <div class="packing-group-title">藥</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-med-thermometer"><span>耳溫槍</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-med-medicine"><span>安佳熱、依普芬、西普利敏、餵藥器</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-med-bites"><span>蚊蟲叮咬藥（美佳健）</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-med-patches"><span>麵包超人貼</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-med-repellent"><span>防蚊液</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-med-wipes"><span>濕紙巾 ×3 包（包包 ×1、行李箱 ×2）</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-med-alcohol"><span>酒精噴霧</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="packing-layer">
+    <div class="packing-layer-head"><i data-lucide="luggage"></i><div><strong>行李箱</strong><span>託運用品、衣物與大量消耗品</span></div></div>
+    <div class="packing-person" id="packing-case-adult" data-packing-group="case-adult">
+      <div class="packing-person-title"><i data-lucide="users"></i>爸媽</div>
+      <div class="packing-group-title">衣物</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="case-adult-clothes"><span>大人換洗衣物（爸吉 ×6、媽吉 ×6）</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="case-adult-underwear"><span>內衣褲（爸吉 ×6、媽吉 ×6）、襪子 ×12</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="case-adult-sleep"><span>睡衣褲、拖鞋、外套</span></label>
+      </div>
+      <div class="packing-group-title">盥洗與雜物</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="case-adult-wash"><span>牙刷、牙膏、洗臉與卸妝用品</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="case-adult-skincare"><span>保養品、化妝品、梳子</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="case-adult-medicine"><span>個人常備藥（頭痛藥）</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="case-adult-bags"><span>髒衣袋、備用密封袋</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="case-adult-bag-3coins"><span>3COINS 行李袋</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="case-adult-bag-muji"><span>無印良品行李袋</span></label>
+      </div>
+    </div>
+    <div class="packing-person" id="packing-case-kids" data-packing-group="case-kids">
+      <div class="packing-person-title"><i data-lucide="baby"></i>雙吉（大福／摳摳拿）</div>
+      <div class="packing-group-title">食・奶類</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-milk-bottle"><span>拋棄式奶瓶</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-milk-nipple"><span>奶嘴頭 ×4</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-milk-formula"><span>拋棄式奶粉袋＋預裝奶粉 24 份（統一 150 ml）</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-milk-water-bottle"><span>量水奶瓶</span></label>
+      </div>
+      <div class="packing-group-title">食</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-meal-scissors"><span>剪刀（放行李箱）</span></label>
+      </div>
+      <div class="packing-group-title">衣物</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-clothes-shoes"><span>布鞋、涼鞋</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-clothes-outfits"><span>衣服 ×8 套</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-clothes-sleep"><span>睡衣</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-clothes-socks"><span>襪子 ×7 雙</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-clothes-underwear"><span>內褲 ×8 條（大福）</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-clothes-hat"><span>帽子 ×1</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-clothes-jacket"><span>防風外套 ×1</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-clothes-charm"><span>平安符</span></label>
+      </div>
+      <div class="packing-group-title">住</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-stay-diaper-dafu"><span>大福過夜尿布 ×6</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-stay-diaper-coconut"><span>摳摳拿尿布一袋</span></label>
+      </div>
+      <div class="packing-group-title">浴</div>
+      <div class="packing-items">
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-bath-toothbrush"><span>牙刷、牙膏</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-bath-towels"><span>乾濕兩用巾</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-bath-wash"><span>洗沐用品</span></label>
+        <label class="packing-item"><input type="checkbox" data-packing-id="kids-bath-lotion"><span>乳液</span></label>
+      </div>
+    </div>
+  </section>
+
+  <div class="packing-message" id="packingMessage"></div>
+</div>
+
+<!-- IMAGE MODAL -->
+<div class="image-modal" id="imageModal" onclick="if(event.target===this)closeImageModal()">
+  <div class="image-modal-panel">
+    <button class="image-modal-close" type="button" aria-label="關閉圖片" onclick="closeImageModal()">×</button>
+    <button class="image-modal-nav image-modal-prev" type="button" aria-label="上一個品項" onclick="showImageModalItem(-1)"><i data-lucide="chevron-left"></i></button>
+    <img id="imageModalImg" src="" alt="">
+    <button class="image-modal-nav image-modal-next" type="button" aria-label="下一個品項" onclick="showImageModalItem(1)"><i data-lucide="chevron-right"></i></button>
+    <div class="image-modal-caption">
+      <strong id="imageModalName"></strong>
+      <span id="imageModalQty"></span>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM TABS -->
+<div class="bottom-tabs">
+  <button class="tab-btn active" id="tab-home" onclick="showPage('home')">
+    <i data-lucide="home"></i>總覽
+  </button>
+  <button class="tab-btn" id="tab-days" onclick="showDayMenu()">
+    <i data-lucide="calendar-days"></i>每日
+  </button>
+  <button class="tab-btn" id="tab-tips" onclick="showPage('tips')">
+    <i data-lucide="notebook-tabs"></i>筆記
+  </button>
+  <button class="tab-btn" id="tab-shopping" onclick="showPage('shopping')">
+    <i data-lucide="shopping-bag"></i>購物
+  </button>
+  <button class="tab-btn" id="tab-luggage" onclick="showPage('luggage')">
+    <i data-lucide="luggage"></i>行李
+  </button>
+</div>
+
+<!-- DAY PICKER MODAL -->
+<div id="dayModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5)" onclick="if(event.target===this)this.style.display='none'">
+  <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:20px 20px 0 0;padding:20px 16px 40px;max-height:70vh;overflow-y:auto">
+    <div style="font-weight:900;font-size:.95rem;margin-bottom:14px;color:var(--castle);letter-spacing:.02em">選擇日期</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button onclick="showDay(1);document.getElementById('dayModal').style.display='none'" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:13px 16px;text-align:left;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--text-main);border-left:4px solid var(--ajisai-light)">Day 1 · 6/13（六）抵達今池</button>
+      <button onclick="showDay(2);document.getElementById('dayModal').style.display='none'" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:13px 16px;text-align:left;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--text-main);border-left:4px solid var(--ajisai-deep)">Day 2 · 6/14（日）名古屋城 · 鰻魚盛宴</button>
+      <button onclick="showDay(3);document.getElementById('dayModal').style.display='none'" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:13px 16px;text-align:left;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--text-main);border-left:4px solid var(--ajisai-light)">Day 3 · 6/15（一）LEGOLAND</button>
+      <button onclick="showDay(4);document.getElementById('dayModal').style.display='none'" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:13px 16px;text-align:left;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--text-main);border-left:4px solid var(--ajisai-light)">Day 4 · 6/16（二）科學館 · 則武花園</button>
+      <button onclick="showDay(5);document.getElementById('dayModal').style.display='none'" style="background:var(--gold-pale);border:1px solid rgba(201,152,60,.3);border-radius:12px;padding:13px 16px;text-align:left;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--castle);border-left:4px solid var(--gold)">Day 5 · 6/17（三）慶生！飛驒牛晚宴</button>
+      <button onclick="showDay(6);document.getElementById('dayModal').style.display='none'" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:13px 16px;text-align:left;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--text-main);border-left:4px solid var(--ajisai-light)">Day 6 · 6/18（四）採買衝刺</button>
+      <button onclick="showDay(7);document.getElementById('dayModal').style.display='none'" style="background:var(--sky-pale);border:1px solid rgba(91,164,207,.3);border-radius:12px;padding:13px 16px;text-align:left;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--castle);border-left:4px solid var(--sky)">Day 7 · 6/19（五）麵包超人 · 返台</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentPage = 'home';
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo(0,0);
+  currentPage = id;
+  updateNav(id);
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if(id === 'home') document.getElementById('tab-home').classList.add('active');
+  else if(id === 'tips') document.getElementById('tab-tips').classList.add('active');
+  else if(id === 'shopping') document.getElementById('tab-shopping').classList.add('active');
+  else if(id === 'luggage') document.getElementById('tab-luggage').classList.add('active');
+  else document.getElementById('tab-days').classList.add('active');
+  if(typeof lucide !== 'undefined') lucide.createIcons();
+  if(window._mapInits&&window._mapInits[id])window._mapInits[id]();
+  setTimeout(function(){
+    if(window._maps && window._maps[id]){
+      var entry=window._maps[id];
+      entry.map.invalidateSize();
+      entry.map.fitBounds(entry.bounds);
+    
+  if(window._maps&&window._maps[id]){var _e=window._maps[id];setTimeout(function(){_e.map.invalidateSize();_e.map.fitBounds(_e.bounds);
+  if(window._maps&&window._maps[id]){var _e=window._maps[id];setTimeout(function(){_e.map.invalidateSize();_e.map.fitBounds(_e.bounds);},80);}
+},80);}
+}
+  }, 50);
+}
+function showDay(n) {
+  showPage('day' + n);
+}
+function showDayMenu() {
+  document.getElementById('dayModal').style.display = 'flex';
+}
+function updateNav(id) {
+  const navTitle = document.getElementById('navTitle');
+  const tipsEditActions = document.getElementById('tipsEditActions');
+  const titles = {
+    home:'名古屋慶生慢旅',day1:'Day 1 · 抵達今池',day2:'Day 2 · 名古屋城 & 鰻魚盛宴',
+    day3:'Day 3 · LEGOLAND',day4:'Day 4 · 科學館',day5:'Day 5 · 慶生！',
+    day6:'Day 6 · 採買衝刺',day7:'Day 7 · 英雄派對 & 返台',tips:'行前筆記',shopping:'購物清單',luggage:'行李清單',
+  };
+  navTitle.textContent = titles[id] || '名古屋慶生慢旅';
+  tipsEditActions.hidden = id !== 'tips';
+}
+function toggleCard(headEl) {
+  const body = headEl.nextElementSibling;
+  const toggle = headEl.querySelector('.card-toggle');
+  body.classList.toggle('show');
+  toggle.classList.toggle('open');
+  if(typeof lucide !== 'undefined') lucide.createIcons();
+}
+let imageModalIndex = 0;
+let imageModalTouchX = null;
+function getImageModalItems() {
+  return Array.from(document.querySelectorAll('.shop-thumb')).map(function(el) {
+    return {
+      src: el.src,
+      alt: el.alt || '商品圖片',
+      name: el.dataset.name || el.alt || '商品圖片',
+      qty: el.dataset.qty || ''
+    };
+  });
+}
+function renderImageModalItem(item) {
+  const modal = document.getElementById('imageModal');
+  const img = document.getElementById('imageModalImg');
+  document.getElementById('imageModalName').textContent = item.name;
+  document.getElementById('imageModalQty').textContent = item.qty;
+  img.src = item.src;
+  img.alt = item.alt;
+  modal.classList.add('show');
+  if(typeof lucide !== 'undefined') lucide.createIcons();
+}
+function openImageModal(target) {
+  const items = getImageModalItems();
+  const src = typeof target === 'string' ? target : target.src;
+  imageModalIndex = Math.max(0, items.findIndex(function(item) { return item.src === src; }));
+  renderImageModalItem(items[imageModalIndex]);
+}
+function showImageModalItem(direction) {
+  const items = getImageModalItems();
+  if(!items.length) return;
+  imageModalIndex = (imageModalIndex + direction + items.length) % items.length;
+  renderImageModalItem(items[imageModalIndex]);
+}
+function closeImageModal() {
+  const modal = document.getElementById('imageModal');
+  const img = document.getElementById('imageModalImg');
+  modal.classList.remove('show');
+  img.src = '';
+}
+let packingSavedIds = new Set();
+let packingEditing = false;
+const PACKING_STORAGE_KEY = 'nagoya-packing-state-v1';
+function storePackingState(state) {
+  try { localStorage.setItem(PACKING_STORAGE_KEY, JSON.stringify(state)); } catch(error) {}
+}
+function readLocalPackingState() {
+  try { return JSON.parse(localStorage.getItem(PACKING_STORAGE_KEY) || 'null'); } catch(error) { return null; }
+}
+function packingInputs() {
+  return Array.from(document.querySelectorAll('[data-packing-id]'));
+}
+function packingItemFor(input) {
+  return input.closest('.packing-item, .status-check-item');
+}
+function sortStatusItems() {
+  document.querySelectorAll('.status-check-list').forEach(function(list) {
+    Array.from(list.querySelectorAll('.status-check-item'))
+      .sort(function(a, b) {
+        const checkedDifference = Number(a.querySelector('input').checked) - Number(b.querySelector('input').checked);
+        return checkedDifference || Number(a.dataset.statusOrder) - Number(b.dataset.statusOrder);
+      })
+      .forEach(function(item) { list.appendChild(item); });
+  });
+}
+function updatePackingCounts() {
+  document.querySelectorAll('[data-packing-group]').forEach(function(group) {
+    const inputs = Array.from(group.querySelectorAll('[data-packing-id]'));
+    const done = inputs.filter(function(input) { return input.checked; }).length;
+    document.getElementById('count-' + group.dataset.packingGroup).textContent = done + ' / ' + inputs.length;
+  });
+}
+function goToPackingGroup(id) {
+  const target = document.getElementById(id);
+  if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function renderPackingState() {
+  const inputs = packingInputs();
+  inputs.forEach(function(input) {
+    input.checked = packingSavedIds.has(input.dataset.packingId);
+    input.disabled = !packingEditing;
+    packingItemFor(input).classList.toggle('done', input.checked);
+  });
+  const done = inputs.filter(function(input) { return input.checked; }).length;
+  document.getElementById('packingProgress').textContent = '已整理 ' + done + ' / ' + inputs.length + ' 項';
+  updatePackingCounts();
+  sortStatusItems();
+}
+function setPackingEditing(editing) {
+  packingEditing = editing;
+  document.getElementById('packingEdit').hidden = editing;
+  document.getElementById('packingSave').hidden = !editing;
+  document.getElementById('packingCancel').hidden = !editing;
+  document.getElementById('prepEdit').hidden = editing;
+  document.getElementById('prepSave').hidden = !editing;
+  document.getElementById('prepCancel').hidden = !editing;
+  renderPackingState();
+}
+function setPackingMessage(text, isError) {
+  ['packingMessage', 'prepMessage'].forEach(function(id) {
+    const message = document.getElementById(id);
+    message.textContent = text;
+    message.classList.toggle('error', Boolean(isError));
+  });
+}
+function startPackingEdit() {
+  setPackingEditing(true);
+  setPackingMessage('勾選整理完成的品項，再按儲存。');
+}
+function cancelPackingEdit() {
+  setPackingEditing(false);
+  setPackingMessage('已取消本次修改。');
+}
+function formatPackingTime(value) {
+  if(!value) return '尚未儲存';
+  return '上次儲存：' + new Date(value).toLocaleString('zh-TW', {hour12:false});
+}
+async function loadPackingState() {
+  const message = document.getElementById('packingMessage');
+  try {
+    const response = await fetch('/api/luggage-state', {cache:'no-store'});
+    if(!response.ok) throw new Error('讀取失敗');
+    const data = await response.json();
+    packingSavedIds = new Set(Array.isArray(data.checked) ? data.checked : []);
+    document.getElementById('packingSavedAt').textContent = formatPackingTime(data.updatedAt);
+    storePackingState(data);
+    setPackingMessage('');
+  } catch(error) {
+    const localState = readLocalPackingState();
+    packingSavedIds = new Set(localState && Array.isArray(localState.checked) ? localState.checked : []);
+    document.getElementById('packingSavedAt').textContent = formatPackingTime(localState && localState.updatedAt);
+    setPackingMessage(localState ? '目前是離線模式，顯示此手機最後儲存的進度。' : '目前離線，尚無此手機的行李進度。', !localState);
+  }
+  setPackingEditing(false);
+}
+async function savePackingState() {
+  const saveButton = document.getElementById('packingSave');
+  const prepSaveButton = document.getElementById('prepSave');
+  const checked = packingInputs().filter(function(input) { return input.checked; }).map(function(input) { return input.dataset.packingId; });
+  saveButton.disabled = true;
+  prepSaveButton.disabled = true;
+  setPackingMessage('儲存中…');
+  try {
+    const response = await fetch('/api/luggage-state', {
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({checked:checked})
+    });
+    if(!response.ok) throw new Error('儲存失敗');
+    const data = await response.json();
+    packingSavedIds = new Set(data.checked);
+    document.getElementById('packingSavedAt').textContent = formatPackingTime(data.updatedAt);
+    storePackingState(data);
+    setPackingEditing(false);
+    setPackingMessage('已儲存到行李進度檔案。');
+  } catch(error) {
+    const localState = {checked:checked, updatedAt:new Date().toISOString()};
+    packingSavedIds = new Set(checked);
+    storePackingState(localState);
+    document.getElementById('packingSavedAt').textContent = formatPackingTime(localState.updatedAt);
+    setPackingEditing(false);
+    setPackingMessage('Server 無法連線，已先儲存在此手機；恢復網路後可再按儲存同步。');
+  } finally {
+    saveButton.disabled = false;
+    prepSaveButton.disabled = false;
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+  if(typeof lucide !== 'undefined') lucide.createIcons();
+  packingInputs().forEach(function(input) {
+    input.addEventListener('change', function() {
+      packingItemFor(input).classList.toggle('done', input.checked);
+      const done = packingInputs().filter(function(item) { return item.checked; }).length;
+      document.getElementById('packingProgress').textContent = '已整理 ' + done + ' / ' + packingInputs().length + ' 項';
+      updatePackingCounts();
+      sortStatusItems();
+    });
+  });
+  loadPackingState();
+  const modal = document.getElementById('imageModal');
+  if(modal) {
+    modal.addEventListener('touchstart', function(e) {
+      imageModalTouchX = e.changedTouches[0].clientX;
+    }, {passive:true});
+    modal.addEventListener('touchend', function(e) {
+      if(imageModalTouchX === null) return;
+      const diff = e.changedTouches[0].clientX - imageModalTouchX;
+      imageModalTouchX = null;
+      if(Math.abs(diff) > 45) showImageModalItem(diff > 0 ? -1 : 1);
+    }, {passive:true});
+  }
+});
+</script>
+</body>
+</html>

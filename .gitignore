@@ -1,0 +1,12 @@
+.claude/
+.DS_Store
+
+# 本機環境、憑證與執行期資料
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+data/private.json
+data/luggage-state.json

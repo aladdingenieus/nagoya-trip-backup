@@ -1,0 +1,9 @@
+{
+  "name": "2026 名古屋慶生慢旅",
+  "short_name": "名古屋行程",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#5b7fa8",
+  "lang": "zh-Hant"
+}
